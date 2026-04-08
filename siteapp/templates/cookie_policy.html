@@ -1,0 +1,206 @@
+{% extends 'site_base.html' %}
+{% load static %}
+{% block title %}Aptibo - Cookie Policy{% endblock %}
+
+{% block styles %}
+<style>
+    /* Reuse the same styles as terms page for consistency */
+    .terms-container {
+        max-width: 1000px;
+        margin: 100px auto 50px;
+        padding: 0 20px;
+        color: var(--dark);
+    }
+
+    .terms-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .terms-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 20px;
+    }
+
+    .terms-header p {
+        font-size: 1.1rem;
+        color: #64748B;
+    }
+
+    .terms-content {
+        background-color: var(--white);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .terms-section {
+        margin-bottom: 30px;
+    }
+
+    .terms-section h2 {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--light);
+    }
+
+    .terms-section h3 {
+        font-size: 1.2rem;
+        color: var(--dark);
+        margin: 25px 0 10px;
+    }
+
+    .terms-section p, .terms-section li {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 15px;
+    }
+
+    .terms-section ul {
+        padding-left: 20px;
+        margin-bottom: 20px;
+    }
+
+    .terms-section li {
+        margin-bottom: 10px;
+    }
+
+    .highlight-box {
+        background-color: rgba(15, 186, 129, 0.1);
+        border-left: 4px solid var(--accent);
+        padding: 20px;
+        margin: 25px 0;
+        border-radius: 0 8px 8px 0;
+    }
+
+    .cookie-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .cookie-type {
+        background: var(--light);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 768px) {
+        .terms-container {
+            margin-top: 80px;
+            padding: 0 15px;
+        }
+
+        .terms-content {
+            padding: 25px;
+        }
+
+        .terms-header h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="terms-container">
+    <div class="terms-header">
+        <h1>COOKIE POLICY</h1>
+        <p>Effective Date: 01-05-2025</p>
+    </div>
+
+    <div class="terms-content">
+        <div class="terms-section">
+            <p>This Cookie Policy explains how Aptibo Solutions Private Ltd ("Company", "we", "us", or "our") uses cookies and similar tracking technologies when you visit our website/platform ("Platform"). By using the Platform, you consent to the use of cookies in accordance with this policy.</p>
+        </div>
+
+        <div class="terms-section">
+            <h2>1. What Are Cookies?</h2>
+            <p>Cookies are small text files that are placed on your device (computer, smartphone, tablet) when you visit a website. They are widely used to make websites work more efficiently, as well as to provide information to the website owners.</p>
+        </div>
+
+        <div class="terms-section">
+            <h2>2. Types of Cookies We Use</h2>
+            <div class="cookie-types">
+                <div class="cookie-type">
+                    <h3>Essential Cookies</h3>
+                    <p>These are necessary for the Platform to function and cannot be switched off. They are usually set in response to your actions (e.g., logging in or filling forms).</p>
+                </div>
+                <div class="cookie-type">
+                    <h3>Performance Cookies</h3>
+                    <p>These allow us to count visits and traffic sources to measure and improve Platform performance. They help us know which pages are popular.</p>
+                </div>
+                <div class="cookie-type">
+                    <h3>Functionality Cookies</h3>
+                    <p>These enable enhanced functionality and personalization, such as remembering your preferences (e.g., language selection).</p>
+                </div>
+                <div class="cookie-type">
+                    <h3>Targeting/Advertising Cookies</h3>
+                    <p>These may be set through our Platform by advertising partners to build a profile of your interests and show relevant ads on other sites.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="terms-section">
+            <h2>3. How We Use Cookies</h2>
+            <p>We use cookies for the following purposes:</p>
+            <ul>
+                <li>To authenticate users and prevent fraudulent use</li>
+                <li>To remember your preferences and settings</li>
+                <li>To analyze how our Platform is used and improve performance</li>
+                <li>To deliver targeted advertising (where applicable)</li>
+                <li>To measure the effectiveness of our marketing campaigns</li>
+            </ul>
+        </div>
+
+        <div class="terms-section">
+            <h2>4. Third-Party Cookies</h2>
+            <p>We may use various third-party services that may also set cookies on your device when you visit our Platform. These include:</p>
+            <ul>
+                <li>Analytics services (e.g., Google Analytics)</li>
+                <li>Advertising networks</li>
+                <li>Social media platforms (for integration features)</li>
+                <li>Payment processors</li>
+            </ul>
+            <p>We do not control these third-party cookies, and they are subject to the respective privacy policies of these third parties.</p>
+        </div>
+
+        <div class="terms-section">
+            <h2>5. Managing Cookies</h2>
+            <p>You can control and/or delete cookies as you wish. Most web browsers allow some control of cookies through browser settings. You can:</p>
+            <ul>
+                <li>Delete all cookies stored on your device</li>
+                <li>Set most browsers to prevent cookies from being placed</li>
+                <li>Use browser add-ons/extensions to manage cookies</li>
+            </ul>
+            <div class="highlight-box">
+                <p>Please note that if you disable cookies entirely, some features of our Platform may not function properly.</p>
+            </div>
+        </div>
+
+        <div class="terms-section">
+            <h2>6. Changes to This Policy</h2>
+            <p>We may update this Cookie Policy from time to time. We will notify you of any changes by posting the new policy on this page with an updated effective date.</p>
+        </div>
+
+        <div class="terms-section">
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions about our use of cookies, please contact us at:</p>
+            <address>
+                <strong>APTIBO SOLUTIONS PRIVATE LIMITED</strong><br>
+                MIZONE,BUILDING NO:446,<br>
+                MANGATTUPARAMBA,<br>
+                KANNUR,KERALA<br>
+                INDIA 670567<br><br>
+                Email: <a href="mailto:info@aptibo.com">info@aptibo.com</a>
+            </address>
+        </div>
+    </div>
+</div>
+{% endblock %}

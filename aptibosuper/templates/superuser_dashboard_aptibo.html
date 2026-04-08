@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Superuser Dashboard</title>
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #5458F7;
+            --light: #F7F7F7;
+            --dark: #333333;
+            --gray: #666666;
+            --light-gray: #e0e0e0;
+            --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.3;
+            font-size: 12px;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-size: 0.65rem;
+            cursor: pointer;
+        }
+
+        .dashboard-content {
+            padding: 12px;
+        }
+
+        .welcome-section {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .welcome-section h2 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .section {
+            margin-bottom: 12px;
+        }
+
+        .section h3 {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 8px;
+            font-size: 0.75rem;
+        }
+
+        th, td {
+            padding: 6px 8px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn {
+            padding: 3px 6px;
+            border: none;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 12px;
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        .messages {
+            margin-bottom: 8px;
+        }
+
+        .alert {
+            padding: 6px 8px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            font-size: 0.75rem;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+            gap: 5px;
+        }
+
+        .pagination a, .pagination span {
+            padding: 3px 6px;
+            border: 1px solid var(--light-gray);
+            border-radius: 3px;
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 0.7rem;
+        }
+
+        .pagination .current {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Superuser Dashboard</h1>
+
+        <div class="header-actions">
+              <div class="header-nav">
+            <a href="{% url 'visitor_analysis' %}" class="nav-btn">Visitor Analysis</a>
+            <a href="{% url 'mobile_business_lookup' %}" class="nav-btn">Mobile Lookup</a>
+            <a href="{% url 'upload_aptiboship_files' %}" class="nav-btn">Upload Files</a>
+            <a href="{% url 'superuser_community_dashboard' %}" class="nav-btn">Community</a>
+            <a href="{% url 'mobile_number_search' %}" class="nav-btn">Mobile Search</a>
+                  <a href="{% url 'bulk_community_notification' %}" class="nav-btn">Community Bulk</a>
+                  <a href="{% url 'bulk_business_notification' %}" class="nav-btn">Business Bulk</a>
+        </div>
+            <a href="{% url 'superuser_manage_payment_plans' %}" style="background: rgba(255, 255, 255, 0.2); color: white; padding: 5px 10px; border-radius: 4px; text-decoration: none; font-size: 0.8rem; margin-right: 10px;">
+            Manage Payment Plans
+        </a>
+            <div class="user-info">
+                <span>{{ user.username }}</span>
+                <form method="POST" action="{% url 'superuser_logout_aptibo' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Logout</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="welcome-section">
+            <h2>Welcome, {{ user.username }}</h2>
+            <p>Superuser Access</p>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{% if message.tags %}{{ message.tags }}{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- All Aptibo Businesses Section -->
+        <div class="section">
+            <h3>All Aptibo Businesses ({{ page_obj.paginator.count }})</h3>
+            {% if page_obj %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Business Name</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Stage</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for business in page_obj %}
+                    <tr>
+                        <td>{{ business.business_name|default:"N/A" }}</td>
+                        <td>{{ business.customer.name }}</td>
+                        <td>{{ business.customer.phone1 }}</td>
+                        <td>{{ business.get_aptibo_stage_display }}</td>
+                        <td>  <button onclick="viewBusiness({{ business.id }})" style="background-color: var(--primary); color: white; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer;">
+                            View Details
+                        </button>
+                            <a href="{% url 'superuser_manage_business_plans' business.id %}" style="background-color: var(--primary); color: white; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer;">
+                                    Manage Plans
+                                </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            {% if page_obj.has_other_pages %}
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?page=1">&laquo; First</a>
+                    <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                {% endif %}
+
+                <span class="current">
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                    <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% else %}
+            <div class="empty-state">No businesses found.</div>
+            {% endif %}
+        </div>
+    </div>
+<!-- Add this modal at the end of the body in superuser_dashboard_aptibo.html -->
+<div id="businessModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+    <div class="modal-content" style="background-color: #fefefe; margin: 5% auto; padding: 20px; border: 1px solid #888; width: 90%; max-width: 800px; max-height: 80vh; overflow-y: auto; border-radius: 5px;">
+        <span class="close" style="color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;">&times;</span>
+        <h2 id="modalTitle">Business Details</h2>
+        <div id="modalContent">
+            <!-- Content will be loaded via AJAX -->
+        </div>
+    </div>
+</div>
+
+<!-- Add this JavaScript at the end of the body -->
+<script>
+    // Get the modal
+    var modal = document.getElementById("businessModal");
+    var modalTitle = document.getElementById("modalTitle");
+    var modalContent = document.getElementById("modalContent");
+
+    // Get the <span> element that closes the modal
+    var span = document.getElementsByClassName("close")[0];
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
+    // Function to view business details
+    function viewBusiness(businessId) {
+        fetch(`/super/superuser/business/${businessId}/`)
+            .then(response => response.json())
+            .then(data => {
+                const business = data.business;
+                modalTitle.textContent = `Business: ${business.business_name || 'N/A'}`;
+
+                // Create form with business details
+                let formHtml = `
+                    <form id="businessForm" onsubmit="updateBusiness(event, ${businessId})">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div>
+                                <label><strong>Business Name:</strong></label>
+                                <input type="text" name="business_name" value="${business.business_name || ''}" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Customer Name:</strong></label>
+                                <input type="text" value="${business.customer_name}" disabled style="width: 100%; padding: 5px; margin-bottom: 10px; background-color: #f0f0f0;">
+                            </div>
+                            <div>
+                                <label><strong>Customer Phone:</strong></label>
+                                <input type="text" value="${business.customer_phone}" disabled style="width: 100%; padding: 5px; margin-bottom: 10px; background-color: #f0f0f0;">
+                            </div>
+                            <div>
+                                <label><strong>Location:</strong></label>
+                                <input type="text" name="location" value="${business.location || ''}" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Address:</strong></label>
+                                <textarea name="address" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.address || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Business Operation Areas:</strong></label>
+                                <textarea name="business_operation_areas" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.business_operation_areas || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Vision:</strong></label>
+                                <textarea name="vision" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.vision || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Problems Facing:</strong></label>
+                                <textarea name="problems_facing" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.problems_facing || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Other Locations:</strong></label>
+                                <textarea name="other_locations" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.other_locations || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Main Products/Service:</strong></label>
+                                <textarea name="main_products_service" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.main_products_service || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Sub Products/Service:</strong></label>
+                                <textarea name="sub_products_service" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.sub_products_service || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Total Staff:</strong></label>
+                                <input type="number" name="total_staff" value="${business.total_staff || ''}" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>AI Language:</strong></label>
+                                <input type="text" name="ai_lang" value="${business.ai_lang || ''}" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Annual Turnover:</strong></label>
+                                <input type="number" step="0.01" name="annual_turnover" value="${business.annual_turnover || ''}" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Aptibo Stage:</strong></label>
+                                <select name="aptibo_stage" style="width: 100%; padding: 5px; margin-bottom: 10px;">
+                                    <option value="planning" ${business.aptibo_stage === 'Planning' ? 'selected' : ''}>Planning Stage</option>
+                                    <option value="startup" ${business.aptibo_stage === 'startup' ? 'selected' : ''}>Startup Phase</option>
+                                    <option value="Started" ${business.aptibo_stage === 'Started' ? 'selected' : ''}>Operational</option>
+
+                                </select>
+                            </div>
+                            <div>
+                                <label><strong>Notes:</strong></label>
+                                <textarea name="notes" style="width: 100%; padding: 5px; margin-bottom: 10px; height: 60px;">${business.notes || ''}</textarea>
+                            </div>
+                            <div>
+                                <label><strong>Web AI Configured:</strong></label>
+                                <input type="checkbox" name="web_ai_configured" ${business.web_ai_configured ? 'checked' : ''} style="margin-left: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Aptibo AI Configured:</strong></label>
+                                <input type="checkbox" name="aptibo_ai_configured" ${business.aptibo_ai_configured ? 'checked' : ''} style="margin-left: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Need Payment:</strong></label>
+                                <input type="checkbox" name="need_payment" ${business.need_payment ? 'checked' : ''} style="margin-left: 10px;">
+                            </div>
+                            <div>
+                                <label><strong>Show Plans:</strong></label>
+                                <input type="checkbox" name="showplans" ${business.showplans ? 'checked' : ''} style="margin-left: 10px;">
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <button type="submit" style="background-color: var(--primary); color: white; padding: 8px 16px; border: none; border-radius: 3px; cursor: pointer;">Update Business</button>
+                            <button type="button" onclick="deleteBusiness(${businessId})" style="background-color: #dc3545; color: white; padding: 8px 16px; border: none; border-radius: 3px; cursor: pointer; margin-left: 10px;">Delete Business</button>
+                        </div>
+                    </form>
+                    <div id="message" style="margin-top: 10px;"></div>
+                `;
+
+                modalContent.innerHTML = formHtml;
+                modal.style.display = "block";
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error loading business details');
+            });
+    }
+
+    // Function to update business
+    function updateBusiness(event, businessId) {
+        event.preventDefault();
+
+        const form = event.target;
+        const formData = new FormData(form);
+
+        fetch(`/super/superuser/business/${businessId}/update/`, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            const messageDiv = document.getElementById('message');
+            if (data.success) {
+                messageDiv.innerHTML = `<div class="alert alert-success">${data.message}</div>`;
+                // Reload the page after 2 seconds to see changes
+                setTimeout(() => {
+                    window.location.reload();
+                }, 2000);
+            } else {
+                messageDiv.innerHTML = `<div class="alert alert-error">${data.message}</div>`;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('message').innerHTML = `<div class="alert alert-error">Error updating business</div>`;
+        });
+    }
+
+    // Function to delete business
+    function deleteBusiness(businessId) {
+        if (confirm('Are you sure you want to delete this business and all related data? This action cannot be undone.')) {
+            fetch(`/super/superuser/business/${businessId}/delete/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    // Reload the page to see changes
+                    window.location.reload();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error deleting business');
+            });
+        }
+    }
+
+    // Helper function to get CSRF token
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
+</body>
+</html>

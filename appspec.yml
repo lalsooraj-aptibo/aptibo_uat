@@ -1,0 +1,9 @@
+version: 0.0
+
+files:
+  - source: /
+    destination: /tmp/empty-deploy
+
+hooks:
+  AfterInstall:
+    - location: deploy.sh

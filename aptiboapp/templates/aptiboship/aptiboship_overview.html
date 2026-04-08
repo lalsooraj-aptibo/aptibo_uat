@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptiboship Program - Chat Interface</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #5458F7;
+            --light: #F7F7F7;
+            --dark: #333333;
+            --gray: #888888;
+            --error: #FF4757;
+            --success: #2ED573;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+            --chat-bg: #e6e4df;
+            --outgoing-bg: #d9fdd3;
+            --incoming-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+       .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Chat Header */
+        .chat-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .business-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .business-avatar i {
+            font-size: 20px;
+        }
+
+        .business-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .business-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .business-status {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+
+        .header-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 100%;
+            margin: 0 auto;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--chat-bg);
+            background-image: url('https://web.whatsapp.com/img/bg-chat-tile-light_a4be512e7195b6b733d9110b408f075d.png');
+        }
+
+        /* Messages Area */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            scrollbar-width: thin;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .message {
+            max-width: 85%;
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            position: relative;
+            word-wrap: break-word;
+            line-height: 1.4;
+            font-size: 14px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .system-message {
+            background-color: var(--incoming-bg);
+            align-self: flex-start;
+            border-top-left-radius: 0;
+        }
+
+        .user-message {
+            background-color: var(--outgoing-bg);
+            align-self: flex-end;
+            border-top-right-radius: 0;
+        }
+
+        .message-time {
+            float: right;
+            margin-left: 8px;
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        .message-icon {
+            margin-right: 6px;
+            font-size: 14px;
+        }
+
+        /* Progress Message */
+        .progress-message {
+            background-color: white;
+            border-left: 4px solid var(--primary);
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+
+
+        .progress-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+            height: 12px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease-in-out;
+        }
+        /* Enhanced Compact Progress Section */
+/* Ultra Compact Progress Section */
+.compact-progress-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+}
+
+.progress-left {
+    flex: 1;
+    min-width: 0;
+}
+
+.progress-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.compact-progress-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.compact-progress-title i {
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.compact-progress-container {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    margin: 4px 0;
+    overflow: hidden;
+    height: 6px;
+}
+
+.compact-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+    border-radius: 6px;
+    transition: width 0.5s ease-in-out;
+}
+
+.compact-progress-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 11px;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.active-stage-indicator {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    white-space: nowrap;
+}
+
+.video-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 12px;
+}
+
+.video-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Mobile adjustments for compact progress */
+@media (max-width: 768px) {
+    .compact-progress-section {
+        padding: 8px 12px;
+        min-height: 50px;
+        flex-wrap: wrap;
+    }
+
+    .compact-progress-title {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .compact-progress-stats {
+        font-size: 10px;
+        gap: 8px;
+    }
+
+    .progress-right {
+        gap: 4px;
+    }
+
+    .active-stage-indicator {
+        font-size: 9px;
+        padding: 3px 6px;
+    }
+
+    .video-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .compact-progress-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .progress-right {
+        align-self: flex-end;
+        margin-top: -20px;
+    }
+}
+/* Video Popup */
+/* Ultra Compact Video Popup */
+.video-popup {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    width: 95%;
+    max-width: 800px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 0;
+    position: relative;
+}
+
+.video-container {
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    position: relative;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px 12px 0 0;
+}
+
+.video-popup .popup-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9edef;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+}
+
+.current-stage-badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+/* Compact Video List */
+.compact-video-list {
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 12px 16px;
+}
+
+.compact-video-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 6px;
+    border-left: 3px solid transparent;
+}
+
+.compact-video-item:hover {
+    background: #e9ecef;
+    border-left-color: var(--primary);
+    transform: translateX(2px);
+}
+
+.compact-video-item.active {
+    background: rgba(37, 211, 102, 0.08);
+    border-left-color: var(--primary);
+}
+
+.video-thumbnail {
+    width: 60px;
+    height: 40px;
+    background: #ddd;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.video-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.video-title {
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--dark);
+    margin-bottom: 2px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-description {
+    font-size: 10px;
+    color: var(--gray);
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.video-stage {
+    font-size: 9px;
+    color: var(--primary);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .video-popup {
+        max-width: 95%;
+        max-height: 90vh;
+    }
+
+    .compact-video-list {
+        max-height: 200px;
+        padding: 10px 12px;
+    }
+
+    .video-thumbnail {
+        width: 50px;
+        height: 35px;
+    }
+
+    .video-title {
+        font-size: 11px;
+    }
+
+    .current-stage-badge {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}
+
+        /* Stage Message */
+        .stage-message {
+            background-color: white;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid #e0e0e0;
+        }
+
+        .stage-message.active {
+            border-left-color: var(--primary);
+            background: rgba(37, 211, 102, 0.05);
+        }
+
+        .stage-message.completed {
+            border-left-color: var(--success);
+            background: rgba(46, 213, 115, 0.05);
+        }
+
+        .stage-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: auto;
+            color: white;
+        }
+
+        .status-active {
+            background: var(--primary);
+        }
+
+        .status-completed {
+            background: var(--success);
+        }
+
+        .status-upcoming {
+            background: var(--gray);
+        }
+
+        /* Plan Message */
+        .plan-message {
+            background-color: white;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--secondary);
+        }
+        .plan-message h4 {
+                font-size: 13px !important;
+            }
+
+            .plan-message p {
+                font-size: 12px !important;
+            }
+        .plan-status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .status-draft {
+            background: var(--gray);
+        }
+
+        .status-submitted {
+            background: #ffa502;
+        }
+
+        .status-approved {
+            background: var(--success);
+        }
+
+        /* Input Area */
+        .input-area {
+            background-color: #f0f2f5;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #e9edef;
+            min-height: 62px;
+            flex-shrink: 0;
+        }
+
+        .input-tools {
+            display: flex;
+            align-items: center;
+            margin-right: 8px;
+        }
+
+        .input-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 18px;
+            transition: background-color 0.2s;
+        }
+
+        .input-btn:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .message-input {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 10px 16px;
+            border: none;
+            outline: none;
+            resize: none;
+            max-height: 120px;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        .send-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background-color: var(--primary);
+            border: none;
+            margin-left: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .send-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            background-color: #f0f2f5;
+            border-top: 1px solid #e9edef;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: white;
+            color: var(--dark);
+            border: none;
+            border-radius: 18px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn:hover {
+            background: #f5f5f5;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-btn i {
+            font-size: 14px;
+        }
+
+        /* Popups */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 95%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .popup-header {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .popup-content {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .popup-close {
+            cursor: pointer;
+            font-size: 22px;
+            color: var(--gray);
+        }
+
+        /* Error Message */
+        .error-message {
+            background: var(--error);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        /* Registration Prompt */
+        .registration-prompt {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .chat-header {
+                padding: 10px 12px;
+            }
+
+            .business-avatar {
+                width: 36px;
+                height: 36px;
+            }
+
+            .header-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 14px;
+            }
+
+            .message {
+                max-width: 90%;
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .input-area {
+                padding: 8px 10px;
+                min-height: 56px;
+            }
+
+            .input-btn {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .send-btn {
+                width: 36px;
+                height: 36px;
+            }
+
+            .action-buttons {
+                padding: 10px;
+            }
+
+            .action-btn {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            .popup {
+                width: 98%;
+                max-height: 85vh;
+                padding: 16px;
+            }
+        }
+        /* Business Icons Sidebar - NARROW VERSION */
+/* Ultra Compact Business Icons Sidebar */
+.business-sidebar {
+    width: 60px;
+    background-color: #f0f2f5;
+    border-right: 1px solid #e9edef;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 10;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.business-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.business-icon:hover {
+    transform: scale(1.05);
+    background: var(--primary-dark);
+}
+
+.business-icon.active {
+    border-color: var(--secondary);
+    background: var(--primary-dark);
+}
+
+.business-icon i {
+    font-size: 16px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .business-sidebar {
+        width: 50px;
+        padding: 8px 3px;
+        gap: 6px;
+    }
+
+    .business-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .business-icon i {
+        font-size: 14px;
+    }
+}
+    </style>
+    <style>
+
+        /* Enhanced Compact Business Data Completeness Overlay */
+.data-completeness-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.85);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.data-completeness-popup {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    width: 95%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.data-completeness-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 18px 20px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.data-completeness-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.2px;
+}
+
+.data-completeness-header i {
+    font-size: 18px;
+}
+
+.data-completeness-content {
+    padding: 20px;
+}
+
+.data-completeness-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8f9fa;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.status-complete {
+    background: rgba(46, 213, 115, 0.08);
+    border: 1px solid rgba(46, 213, 115, 0.2);
+}
+
+.status-incomplete {
+    background: rgba(255, 71, 87, 0.08);
+    border: 1px solid rgba(255, 71, 87, 0.2);
+}
+
+.data-completeness-status i {
+    font-size: 16px;
+    margin-top: 1px;
+    flex-shrink: 0;
+}
+
+.status-text {
+    flex: 1;
+}
+
+.status-text strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+
+.status-text small {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* Enhanced Form Styles - Combined Fields with Indicators */
+.data-update-form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.form-group.required-field {
+    border-left: 3px solid var(--error);
+    padding-left: 12px;
+    margin-left: -12px;
+}
+
+.form-group.recommended-field {
+    border-left: 3px solid #ffa502;
+    padding-left: 12px;
+    margin-left: -12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--dark);
+    font-size: 12.5px;
+    letter-spacing: -0.1px;
+}
+
+.field-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: rgba(255, 71, 87, 0.1);
+    color: var(--error);
+    font-weight: 500;
+}
+
+.field-indicator.recommended {
+    background: rgba(255, 165, 2, 0.1);
+    color: #ffa502;
+}
+
+.field-indicator i {
+    font-size: 9px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: all 0.2s;
+    background: #fcfcfc;
+    line-height: 1.3;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.08);
+}
+
+.form-control::placeholder {
+    color: #aaa;
+    font-size: 12.5px;
+}
+
+.form-control.incomplete {
+    border-color: var(--error);
+    background: rgba(255, 71, 87, 0.02);
+}
+
+.form-control.incomplete:focus {
+    border-color: var(--error);
+    box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.1);
+}
+
+.field-help-text {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 4px;
+    line-height: 1.3;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 12.5px;
+    letter-spacing: -0.1px;
+    min-width: 100px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 4px rgba(37, 211, 102, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(37, 211, 102, 0.3);
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    box-shadow: 0 2px 4px rgba(108, 117, 125, 0.2);
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+/* Hide close button when incomplete */
+.data-completeness-header .popup-close {
+    display: none;
+}
+
+/* Show close button only when complete */
+.data-completeness-popup.complete .data-completeness-header .popup-close {
+    display: block;
+    cursor: pointer;
+    font-size: 20px;
+    color: rgba(255,255,255,0.8);
+}
+
+.data-completeness-popup.complete .data-completeness-header .popup-close:hover {
+    color: white;
+}
+
+/* Ultra Compact Progress Overlay */
+.progress-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.9);
+    z-index: 3000;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.progress-overlay-content {
+    text-align: center;
+    background: white;
+    color: var(--dark);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    min-width: 280px;
+    max-width: 320px;
+}
+
+.progress-overlay .progress-container {
+    width: 100%;
+    background-color: #f0f0f0;
+    border-radius: 6px;
+    margin: 15px 0;
+    overflow: hidden;
+    height: 6px;
+}
+
+.progress-overlay .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 6px;
+    transition: width 0.4s ease-in-out;
+}
+
+.progress-overlay h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.2px;
+}
+
+.progress-overlay p {
+    font-size: 12.5px;
+    opacity: 0.8;
+    margin-bottom: 15px;
+}
+
+.progress-overlay .fa-spin {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .data-completeness-popup {
+        width: 98%;
+        max-height: 90vh;
+        margin: 10px;
+        border-radius: 14px;
+    }
+
+    .data-completeness-content {
+        padding: 16px;
+    }
+
+    .data-completeness-header {
+        padding: 16px 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .progress-overlay-content {
+        margin: 20px;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .data-completeness-popup {
+        max-width: none;
+    }
+
+    .data-completeness-header h3 {
+        font-size: 15px;
+    }
+
+    .form-control {
+        padding: 9px 12px;
+    }
+
+    .form-group.required-field,
+    .form-group.recommended-field {
+        margin-left: -8px;
+        padding-left: 8px;
+    }
+}
+        /* Enhanced Video List Styles */
+.video-item {
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.video-item:hover {
+    border-left-color: var(--primary);
+    transform: translateX(2px);
+}
+
+.video-item.active {
+    border-left-color: var(--primary);
+    background: rgba(37, 211, 102, 0.05) !important;
+}
+
+/* Scrollbar styling for video list */
+.video-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.video-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.video-list::-webkit-scrollbar-thumb {
+    background: var(--gray);
+    border-radius: 3px;
+}
+
+.video-list::-webkit-scrollbar-thumb:hover {
+    background: var(--dark);
+}
+
+        /* Disabled state for sidebar icons */
+.business-icon.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #ccc !important;
+}
+
+.business-icon.disabled:hover {
+    transform: none !important;
+    background: #ccc !important;
+}
+
+/* Disabled state for action buttons */
+.action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #f0f0f0 !important;
+    color: #999 !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+    </style>
+
+    <style>
+/* Age Restriction Overlay */
+.age-restriction-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.age-restriction-popup {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.age-restriction-popup h3 {
+    color: var(--error);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.age-restriction-popup p {
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: var(--dark);
+}
+
+.age-restriction-close {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.age-restriction-close:hover {
+    background: var(--primary-dark);
+}
+</style>
+
+</head>
+<body>
+    <div class="app-container">
+
+         <div class="business-sidebar" id="businessSidebar">
+            <div class="business-icon active" onclick="showBusinessInfo()" title="Business Info">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="business-icon" onclick="showStagesPopup()" title="Program Stages">
+                <i class="fas fa-list-ol"></i>
+            </div>
+            <div class="business-icon disabled" style="display:none;" onclick="showProgressPopup()" title="Progress">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="business-icon disabled" style="display:none;" onclick="createPlan()" title="Create Plan">
+                <i class="fas fa-plus"></i>
+            </div>
+            <div class="business-icon " onclick="viewAllPlans()" title="View Plans">
+                <i class="fas fa-list"></i>
+            </div>
+            <div class="business-icon disabled" style="display:none;" onclick="completeStage()" title="Complete Stage">
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <div class="business-icon disabled" style="display:none;" onclick="refreshPage()" title="Refresh">
+                <i class="fas fa-sync-alt"></i>
+            </div>
+             <!-- Add this business icon in the business-sidebar section -->
+             {% if not is_planning_stage and all_stages %}
+            <div class="business-icon disabled" style="display:none;" onclick="showStageChangePopup()" title="Change Stage">
+                <i class="fas fa-exchange-alt"></i>
+            </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            {% if error %}
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                    </div>
+                {% else %}
+                    {% if not is_registered %}
+                        <div class="registration-prompt">
+                            <h3><i class="fas fa-info-circle"></i> Not Registered</h3>
+                            <p>This business is not registered for the Aptiboship program.</p>
+                            <button class="action-btn" onclick="registerForProgram()">
+                                <i class="fas fa-user-plus"></i> Register Now
+                            </button>
+                        </div>
+                    {% else %}
+                      <!-- Enhanced Compact Progress Section -->
+                        <!-- Ultra Compact Progress Section -->
+<div class="compact-progress-section">
+    <div class="progress-left">
+        {% if is_planning_stage %}
+        <div class="compact-progress-title">
+            <i class="fas fa-chart-line"></i>
+            APTIBOSHIP Progress
+        </div>
+        {% else %}
+        <div class="compact-progress-title">
+            <i class="fas fa-chart-line"></i>
+            APTIBO AI
+        </div>
+        {% endif %}
+
+        {% if progress %}
+            <div class="compact-progress-container">
+                <div class="compact-progress-bar" style="width: {{ progress.overall_progress }}%;"></div>
+            </div>
+            <div class="compact-progress-stats">
+                <span>{{ progress.overall_progress }}% Complete</span>
+                <span>{{ progress.total_stages_completed }}/{{ all_stages|length }} Stages</span>
+            </div>
+        {% else %}
+            <div style="font-size: 11px; opacity: 0.8;">No progress data</div>
+        {% endif %}
+    </div>
+
+    <div class="progress-right">
+        <!-- Active Stage Indicator -->
+        {% for stage in all_stages %}
+            {% if stage.status == 'active' %}
+                <div class="active-stage-indicator">
+                    <i class="fas fa-flag"></i>
+                    {{ stage.program_stage.stage_name }}
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <!-- Compact Action Buttons -->
+        <button class="video-btn" onclick="showStageVideo()" title="Watch Stage Video">
+            <i class="fab fa-youtube"></i>
+        </button>
+        <button class="video-btn " onclick="viewAllFiles()" title="View All Files" style="background: var(--secondary);">
+            <i class="fas fa-folder-open"></i>
+        </button>
+    </div>
+</div>                        <!-- ENHANCEMENT: Planning Stage Requirements Section -->
+
+            <!-- Messages Area -->
+            <div class="messages-area" id="messagesArea">
+                    <!-- Add this progress bar section in the messages area -->
+                    <div id="aiResponseProgress" class="progress-message" style="display: none;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-robot" style="color: var(--primary);"></i>
+                            <span>AI is generating response...</span>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar" id="aiProgressBar"></div>
+                        </div>
+                    </div>
+
+                        <!-- Recent Communications -->
+                        {% for comm in recent_communications %}
+                            <div class="message {% if comm.communication_type == 'business_to_system' %}user-message{% else %}system-message{% endif %}">
+                                <strong>{% if comm.communication_type == 'business_to_system' %}You{% else %}System{% endif %}:</strong>
+                                {{ comm.message }}
+                                      <span class="message-time" data-utc-time="{{ comm.created_at.isoformat }}">
+                                            {{ comm.created_at|date:"g:i A" }}
+                                        </span>
+                            </div>
+                        {% endfor %}
+
+                        <!-- Active Plans -->
+                        {% if active_plans %}
+                            {% for plan in active_plans %}
+                                <div class="plan-message">
+                                    <span class="plan-status status-{{ plan.status }}">{{ plan.status|title }}</span>
+                                    <h4><i class="fas fa-file-alt message-icon"></i> {{ plan.plan_name }}</h4>
+                                    <p>{{ plan.plan_description }}</p>
+                                    {% if plan.status == 'submitted' %}
+                                        <button class="action-btn" onclick="approvePlan({{ plan.id }})">
+                                            <i class="fas fa-check"></i> Approve Plan
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="input-tools">
+                    <label for="file-input" class="input-btn" disabled style="opacity: 0.5; cursor: not-allowed;">
+                        <i class="fas fa-paperclip"></i>
+                    </label>
+                    <input type="file" id="file-input" name="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx" style="display: none;" disabled>
+                    <span id="file-name" style="margin-left: 4px; font-size: 11px;"></span>
+                </div>
+                <textarea class="message-input" id="messageInput" placeholder="Type your message here..." rows="1"></textarea>
+                <button class="send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+           <!-- Action Buttons -->
+            <!-- Action Buttons -->
+{% if is_registered and not error %}
+<div class="action-buttons">
+    {% if is_planning_stage %}
+        <!-- Planning Stage Specific Buttons -->
+        <button class="action-btn" style="display:none;" onclick="createPlan()" {% if not can_create_plan %}disabled style="opacity: 0.6; cursor: not-allowed;" title="Need 3+ communications to create plan"{% endif %}>
+            <i class="fas fa-plus"></i> Create Plan
+        </button>
+    {% else %}
+        <!-- Non-Planning Stage Buttons -->
+        <button class="action-btn " style="display:none;"  onclick="createPlan()">
+            <i class="fas fa-plus"></i> Create Plan
+        </button>
+    {% endif %}
+
+    <button class="action-btn" style="display:none;" onclick="viewAllPlans()">
+        <i class="fas fa-list"></i> View Plans
+    </button>
+
+    {% if is_planning_stage %}
+        <button class="action-btn " style="display:none;" onclick="showPlanningChecklist()" id="completeStageBtn">
+            <i class="fas fa-flag-checkered"></i> Complete Stage
+        </button>
+    {% else %}
+        <button class="action-btn " style="display:none;" onclick="completeStage()">
+            <i class="fas fa-flag-checkered"></i> Complete Stage
+        </button>
+    {% endif %}
+</div>
+{% endif %}
+        </div>
+    </div>
+
+    <!-- Business Info Popup -->
+    <div id="business-info-popup" class="popup-overlay">
+        <div class="popup">
+            <div class="popup-header">
+                <span>Business Information</span>
+                <span class="popup-close" onclick="hidePopup('business-info-popup')">&times;</span>
+            </div>
+            <div class="popup-content">
+                <h3>{{ business.business_name }}</h3>
+                <p><strong>Location:</strong> {{ business.location }}</p>
+                <p><strong>Stage:</strong> {{ business.aptibo_stage|title }}</p>
+                <p><strong>Address:</strong> {{ business.address|default:"Not provided" }}</p>
+                <p><strong>Annual Turnover:</strong> {{ business.annual_turnover|default:"Not provided" }}</p>
+                <p><strong>Total Staff:</strong> {{ business.total_staff|default:"Not provided" }}</p>
+
+                 <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
+                <a class="action-btn" href="{% url 'manage_business_data' business.id %}" style="background: var(--error);">
+                    <i class="fas fa-redo"></i> Reset Business Data
+                </a>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stages Popup -->
+    <div id="stages-popup" class="popup-overlay">
+        <div class="popup">
+            <div class="popup-header">
+                 {% if is_planning_stage %}
+                   <span>Program Stages</span>
+                    <span class="popup-close" onclick="hidePopup('stages-popup')">&times;</span>
+                    {% else %}
+                     <span>Aptibo AI Stages</span>
+                <span class="popup-close" onclick="hidePopup('stages-popup')">&times;</span>
+                {% endif %}
+
+
+            </div>
+            <div class="popup-content">
+                {% for stage in all_stages %}
+                    <div class="stage-message {{ stage.status }}" style="margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>{{ stage.program_stage.stage_name }}</strong>
+                                <p>{{ stage.program_stage.description }}</p>
+                            </div>
+                            <span class="stage-status status-{{ stage.status }}">
+                                {{ stage.status|title }}
+                            </span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Popup -->
+    <div id="progress-popup" class="popup-overlay">
+        <div class="popup">
+            <div class="popup-header">
+                <span>Detailed Progress</span>
+                <span class="popup-close" onclick="hidePopup('progress-popup')">&times;</span>
+            </div>
+            <div class="popup-content">
+                {% if progress %}
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: {{ progress.overall_progress }}%;"></div>
+                    </div>
+                    <p style="text-align: center; margin: 10px 0;">Overall Progress: {{ progress.overall_progress }}%</p>
+                    <p><strong>Stages Completed:</strong> {{ progress.total_stages_completed }}</p>
+                    <p><strong>Total Days Taken:</strong> {{ progress.total_days_taken }}</p>
+                    <p><strong>Program Status:</strong> {{ progress.program_status|title }}</p>
+                    <p><strong>Program Start Date:</strong> {{ progress.program_start_date|date:"M d, Y" }}</p>
+                    {% if progress.program_completed_date %}
+                        <p><strong>Program Completed:</strong> {{ progress.program_completed_date|date:"M d, Y" }}</p>
+                    {% endif %}
+                {% else %}
+                    <p>No progress data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get the current business ID from the URL
+        function getBusinessId() {
+            const path = window.location.pathname;
+            const matches = path.match(/\/aptiboship\/(\d+)/);
+            return matches ? matches[1] : null;
+        }
+
+        function registerForProgram() {
+            const businessId = getBusinessId();
+            if (!businessId) {
+                alert('Invalid business ID');
+                return;
+            }
+
+            fetch(`/aptibo/aptiboship/${businessId}/register/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during registration');
+            });
+        }
+
+        function sendMessage() {
+            const businessId = getBusinessId();
+            if (!businessId) {
+                alert('Invalid business ID');
+                return;
+            }
+
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+
+            if (!message) return;
+
+            // Add user message to chat
+            const messagesArea = document.getElementById('messagesArea');
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.innerHTML = `<strong>You:</strong> ${message} <span class="message-time">${getCurrentTime()}</span>`;
+            messagesArea.appendChild(userMessage);
+
+            // Clear input
+            messageInput.value = '';
+
+            // Scroll to bottom
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+
+            // Send to server
+            fetch(`/aptibo/aptiboship/${businessId}/communicate/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Add system response to chat
+                    const systemMessage = document.createElement('div');
+                    systemMessage.className = 'message system-message';
+                    systemMessage.innerHTML = `<strong>System:</strong> ${data.data.ai_response} <span class="message-time">${getCurrentTime()}</span>`;
+                    messagesArea.appendChild(systemMessage);
+
+                    // Scroll to bottom
+                    messagesArea.scrollTop = messagesArea.scrollHeight;
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while sending message');
+            });
+        }
+
+        function createPlan() {
+            const businessId = getBusinessId();
+            if (!businessId) {
+                alert('Invalid business ID');
+                return;
+            }
+
+            const context = prompt('Enter context for the new plan:');
+            if (!context) return;
+
+            fetch(`/aptibo/aptiboship/${businessId}/create_plan/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ context: context })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Plan created successfully!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while creating plan');
+            });
+        }
+
+        function viewAllPlans() {
+            const businessId = getBusinessId();
+            if (!businessId) {
+                alert('Invalid business ID');
+                return;
+            }
+            window.open(`/aptibo/aptiboship/${businessId}/view_plans/`, '_blank');
+        }
+
+        function approvePlan(planId) {
+            if (!confirm('Are you sure you want to approve this plan?')) return;
+
+            fetch(`/aptibo/aptiboship/plan/${planId}/approve/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert('Plan approved successfully!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while approving plan');
+            });
+        }
+
+        function completeStage() {
+            const businessId = getBusinessId();
+            if (!businessId) {
+                alert('Invalid business ID');
+                return;
+            }
+
+            if (!confirm('Are you sure you want to mark the current stage as completed and move to the next stage?')) return;
+
+            fetch(`/aptibo/aptiboship/${businessId}/complete_stage/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': getCookie('csrftoken'),
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    alert(data.message);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred while completing stage');
+            });
+        }
+
+        // Popup functions
+        function showBusinessInfo() {
+            document.getElementById('business-info-popup').style.display = 'flex';
+        }
+
+        function showStagesPopup() {
+            document.getElementById('stages-popup').style.display = 'flex';
+        }
+
+        function showProgressPopup() {
+            document.getElementById('progress-popup').style.display = 'flex';
+        }
+
+        function hidePopup(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // Close popup when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('popup-overlay')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // Helper functions
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        // Allow sending message with Enter key
+        document.getElementById('messageInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Show selected file name
+        document.getElementById('file-input').addEventListener('change', function(e) {
+            document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : '';
+        });
+
+        // Scroll to bottom of messages on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const messagesArea = document.getElementById('messagesArea');
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        });
+
+        // Video functions
+function showStageVideo() {
+    const videoPopup = document.getElementById('video-popup');
+    videoPopup.style.display = 'flex';
+
+    // Highlight current stage videos
+    highlightCurrentStageVideos();
+
+    // Auto-play the first video of current stage if available
+    {% if stage_files %}
+        // Try to find current stage video first
+        let firstVideo = null;
+        let firstVideoTitle = null;
+
+        {% for file in stage_files %}
+            {% for stage in all_stages %}
+                {% if stage.status == 'active' and stage.program_stage.id == file.program_stage.id %}
+                    firstVideo = "{{ file.video_link }}";
+                    firstVideoTitle = "{{ file.file_name|default:file.program_stage.stage_name }}";
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+
+        // If no current stage video found, use first available
+        if (!firstVideo && "{{ stage_files.0.video_link }}") {
+            firstVideo = "{{ stage_files.0.video_link }}";
+            firstVideoTitle = "{{ stage_files.0.file_name|default:stage_files.0.program_stage.stage_name }}";
+        }
+
+        if (firstVideo) {
+            playVideo(firstVideo, firstVideoTitle);
+        }
+    {% endif %}
+}
+
+function highlightCurrentStageVideos() {
+    // Get current active stage
+    let currentStageCode = '';
+    {% for stage in all_stages %}
+        {% if stage.status == 'active' %}
+            currentStageCode = '{{ stage.program_stage.stage_code }}';
+        {% endif %}
+    {% endfor %}
+
+    if (currentStageCode) {
+        const videoItems = document.querySelectorAll('.compact-video-item');
+        videoItems.forEach(item => {
+            if (item.getAttribute('data-stage') === currentStageCode) {
+                item.classList.add('active');
+            }
+        });
+    }
+}
+
+function playVideo(videoUrl, videoTitle) {
+    const iframe = document.getElementById('stageVideo');
+
+    // Extract YouTube video ID or handle other video URLs
+    let embedUrl = videoUrl;
+
+    // Handle YouTube URLs
+    if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+        const videoId = extractYouTubeId(videoUrl);
+        if (videoId) {
+            embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        }
+    }
+
+    iframe.src = embedUrl;
+
+    // Update popup header with current video title
+    const popupHeader = document.querySelector('#video-popup .popup-header span');
+    if (popupHeader && videoTitle) {
+        popupHeader.textContent = videoTitle;
+    }
+}
+
+
+
+function extractYouTubeId(url) {
+    const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
+    const match = url.match(regExp);
+    return (match && match[7].length === 11) ? match[7] : null;
+}
+
+// Close popup when clicking outside (enhance existing function)
+// Close popup when clicking outside (enhance existing function)
+window.addEventListener('click', (e) => {
+    if (e.target.classList.contains('popup-overlay')) {
+        e.target.style.display = 'none';
+        // Stop video when closing popup
+        stopVideo();
+    }
+});
+// Function to properly stop the video
+function stopVideo() {
+    const iframe = document.getElementById('stageVideo');
+    if (iframe) {
+        // Replace the iframe with a copy of itself to stop the video
+        iframe.src = iframe.src.replace('autoplay=1', 'autoplay=0');
+    }
+}
+// Function to hide video popup and stop video
+function hideVideoPopup() {
+    hidePopup('video-popup');
+    stopVideo();
+}
+
+// Optional: Function to set video based on current stage
+function setStageVideo(stageName) {
+    const iframe = document.getElementById('stageVideo');
+    // You can map stage names to YouTube video IDs
+    const videoMap = {
+        'registration': 'dQw4w9WgXcQ',
+        'introduction': 'dQw4w9WgXcQ',
+        'marketing': 'dQw4w9WgXcQ',
+        'sales': 'dQw4w9WgXcQ',
+        // Add more stage-video mappings as needed
+    };
+
+    const videoId = videoMap[stageName] || 'dQw4w9WgXcQ'; // Default video
+    iframe.src = `https://www.youtube.com/embed/${videoId}`;
+}
+
+// Call this when page loads to set the correct video for current stage
+document.addEventListener('DOMContentLoaded', function() {
+    {% for stage in all_stages %}
+        {% if stage.status == 'active' %}
+            setStageVideo('{{ stage.program_stage.stage_code }}');
+        {% endif %}
+    {% endfor %}
+});
+
+
+
+
+      // ADD THIS FUNCTION TO HANDLE RESET CONFIRMATION AND EXECUTION
+function resetBusinessData() {
+    const businessId = getBusinessId();
+    if (!businessId) {
+        alert('Invalid business ID');
+        return;
+    }
+
+    if (!confirm('WARNING: This will delete ALL Aptiboship data (stages, communications, plans, progress) and reset the business to planning stage. This action cannot be undone. Are you sure you want to proceed?')) {
+        return;
+    }
+
+    // Hide the popup first
+    hidePopup('business-info-popup');
+
+    fetch(`/aptibo/aptiboship/${businessId}/reset_business_data/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert(data.message);
+            location.reload(); // Reload to reflect changes
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while resetting business data');
+    });
+}
+
+
+    </script>
+
+    <script>
+        // ENHANCEMENT: Show planning checklist popup
+function showPlanningChecklist() {
+    // First update the checklist status from server
+      document.getElementById('reviewedVideos').checked = false;
+    document.getElementById('reviewedDocuments').checked = false;
+
+    // Update the completion status
+    updateChecklist();
+    //updateChecklistFromServer();
+    document.getElementById('planning-checklist-popup').style.display = 'flex';
+}
+
+// ENHANCEMENT: Update checklist locally and on server
+function updateChecklist() {
+    const videosChecked = document.getElementById('reviewedVideos').checked;
+    const documentsChecked = document.getElementById('reviewedDocuments').checked;
+    const canCreatePlan = {% if can_create_plan %}true{% else %}false{% endif %};
+    const canCompletePlanning = {% if can_complete_planning %}true{% else %}false{% endif %};
+    const isRegistrationStage = {% if current_stage.program_stage.stage_code == 'registration' %}true{% else %}false{% endif %};
+
+    // ENHANCEMENT: Registration stage doesn't need 3-day requirement
+    const allCompleted = videosChecked && documentsChecked && canCreatePlan && (isRegistrationStage || canCompletePlanning);
+
+    const statusElement = document.getElementById('stageCompletionStatus');
+    const completeButton = document.getElementById('finalCompleteBtn');
+
+    if (allCompleted) {
+        statusElement.style.display = 'block';
+        if (completeButton) {
+            completeButton.disabled = false;
+        }
+    } else {
+        statusElement.style.display = 'none';
+        if (completeButton) {
+            completeButton.disabled = true;
+        }
+    }
+
+    // Save checklist to server
+    saveChecklistToServer(videosChecked, documentsChecked);
+}
+
+// ENHANCEMENT: Save checklist to server
+function saveChecklistToServer(videosChecked, documentsChecked) {
+    const businessId = getBusinessId();
+    if (!businessId) return;
+
+    const checklistData = {
+        reviewed_videos: videosChecked,
+        reviewed_documents: documentsChecked
+    };
+
+    fetch(`/aptibo/aptiboship/${businessId}/update_checklist/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ checklist: checklistData })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status !== 'success') {
+            console.error('Failed to save checklist:', data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error saving checklist:', error);
+    });
+}
+
+// ENHANCEMENT: Load checklist from server
+function updateChecklistFromServer() {
+    const businessId = getBusinessId();
+    if (!businessId) return;
+
+    // The checklist is already loaded in the template context
+    // This function is for future use if needed
+}
+
+// ENHANCEMENT: Special function for completing planning stage
+function completePlanningStage() {
+    const videosChecked = document.getElementById('reviewedVideos').checked;
+    const documentsChecked = document.getElementById('reviewedDocuments').checked;
+    const canCreatePlan = {% if can_create_plan %}true{% else %}false{% endif %};
+    const canCompletePlanning = {% if can_complete_planning %}true{% else %}false{% endif %};
+    const isRegistrationStage = {% if current_stage.program_stage.stage_code == 'registration' %}true{% else %}false{% endif %};
+
+    // ENHANCEMENT: Registration stage has different requirements
+    let requirementsMet = true;
+    let errorMessage = 'Please complete all stage requirements:\n';
+
+    if (!videosChecked) {
+        requirementsMet = false;
+        errorMessage += '- Review video files\n';
+    }
+    if (!documentsChecked) {
+        requirementsMet = false;
+        errorMessage += '- Review documents\n';
+    }
+    if (!canCreatePlan) {
+        requirementsMet = false;
+        errorMessage += '- Have at least 3 communications\n';
+    }
+    if (!isRegistrationStage && !canCompletePlanning) {
+        requirementsMet = false;
+        errorMessage += '- Complete minimum 3 days in current stage\n';
+    }
+
+    if (!requirementsMet) {
+        alert(errorMessage);
+        return;
+    }
+
+    // Hide the popup first
+    hidePopup('planning-checklist-popup');
+
+    // Use the existing completeStage function
+    completeStage();
+}
+    </script>
+<script>
+    // Stage change functionality
+let selectedStageCode = '';
+let selectedStageName = '';
+
+function showStageChangePopup() {
+    selectedStageCode = '';
+    selectedStageName = '';
+    document.getElementById('changeStageBtn').disabled = true;
+    document.getElementById('stage-change-popup').style.display = 'flex';
+}
+
+function selectStage(stageCode, stageName) {
+    selectedStageCode = stageCode;
+    selectedStageName = stageName;
+
+    // Update UI to show selection
+    const stageItems = document.querySelectorAll('#stage-change-popup .stage-message');
+    stageItems.forEach(item => {
+        item.style.border = '2px solid transparent';
+        item.style.background = item.classList.contains('active') ? 'rgba(37, 211, 102, 0.05)' : 'white';
+    });
+
+    // Highlight selected stage
+    const selectedItem = Array.from(stageItems).find(item =>
+        item.textContent.includes(stageName)
+    );
+    if (selectedItem) {
+        selectedItem.style.border = '2px solid var(--primary)';
+        selectedItem.style.background = 'rgba(37, 211, 102, 0.1)';
+    }
+
+    // Enable change button
+    document.getElementById('changeStageBtn').disabled = false;
+}
+
+function changeStage() {
+    if (!selectedStageCode) {
+        alert('Please select a stage first');
+        return;
+    }
+
+    if (!confirm(`Are you sure you want to change the current stage to "${selectedStageName}"?`)) {
+        return;
+    }
+
+    const businessId = getBusinessId();
+    if (!businessId) {
+        alert('Invalid business ID');
+        return;
+    }
+
+    // Hide popup first
+    hidePopup('stage-change-popup');
+
+    fetch(`/aptibo/aptiboship/${businessId}/change_stage/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            stage_code: selectedStageCode,
+            stage_name: selectedStageName
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === 'success') {
+            alert(data.message);
+            setTimeout(() => {
+                window.location.reload(true);
+            }, 500);
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while changing stage');
+    });
+}
+</script>
+
+<!-- Video Popup -->
+<!-- Enhanced Video Popup -->
+<!-- Enhanced Compact Video Popup -->
+<div id="video-popup" class="popup-overlay">
+    <div class="popup video-popup">
+        <div class="popup-header">
+            <div style="display: flex; align-items: center;">
+                <span>Stage Guidance Videos</span>
+                {% for stage in all_stages %}
+                    {% if stage.status == 'active' %}
+                        <div class="current-stage-badge">
+                            <i class="fas fa-flag"></i>
+                            {{ stage.program_stage.stage_name }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            <span class="popup-close" onclick="hideVideoPopup()">&times;</span>
+        </div>
+        <div class="popup-content" style="padding: 0;">
+            <!-- Main Video Player -->
+            <div class="video-container">
+                <iframe id="stageVideo" width="100%" height="100%"
+                        src=""
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Compact Video List -->
+            <div class="compact-video-list">
+                <h4 style="margin-bottom: 10px; color: var(--dark); font-size: 13px; display: flex; align-items: center; gap: 6px;">
+                    <i class="fas fa-list"></i> Available Videos ({{ stage_files|length }})
+                </h4>
+
+                {% if stage_files %}
+                    <div class="video-list">
+                        {% for file in stage_files %}
+                            <div class="compact-video-item"
+                                 onclick="playVideo('{{ file.video_link }}', '{{ file.file_name|default:file.program_stage.stage_name }}')"
+                                 data-stage="{{ file.program_stage.stage_code }}">
+                                <div class="video-thumbnail">
+                                    <i class="fas fa-play" style="color: var(--primary);"></i>
+                                </div>
+                                <div class="video-info">
+                                    <div class="video-title">
+                                        {{ file.file_name|default:file.program_stage.stage_name }}
+                                    </div>
+                                    {% if file.file_description %}
+                                        <div class="video-description">
+                                            {{ file.file_description }}
+                                        </div>
+                                    {% endif %}
+                                    <div class="video-stage">
+                                        {{ file.program_stage.stage_name }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div style="text-align: center; padding: 20px; color: var(--gray);">
+                        <i class="fas fa-video-slash" style="font-size: 20px; margin-bottom: 8px;"></i>
+                        <p style="font-size: 12px;">No videos available for current stage.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Planning Checklist Popup -->
+<!-- Planning Checklist Popup -->
+<div id="planning-checklist-popup" class="popup-overlay">
+    <div class="popup">
+        <div class="popup-header">
+            <span>{{ current_stage.program_stage.stage_name|default:"Planning" }} Stage Completion Checklist</span>
+            <span class="popup-close" onclick="hidePopup('planning-checklist-popup')">&times;</span>
+        </div>
+        <div class="popup-content">
+            <!-- ENHANCEMENT: Show current stage duration info -->
+            {% if not can_complete_planning and current_stage.program_stage.stage_code != 'registration' %}
+            <div class="error-message" style="margin-bottom: 16px;">
+                <i class="fas fa-clock"></i> {{ planning_completion_message }}
+            </div>
+            {% else %}
+            <div class="progress-message" style="margin-bottom: 16px;">
+                <i class="fas fa-info-circle" style="color: var(--primary);"></i> {{ planning_completion_message }}
+            </div>
+            {% endif %}
+
+            <div class="planning-requirements-section" style="background: white; padding: 16px; margin: 12px 0; border-radius: 8px; box-shadow: var(--card-shadow); border-left: 4px solid var(--primary);">
+                <h4 style="margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-clipboard-check" style="color: var(--primary);"></i>
+                    Complete the following requirements:
+                </h4>
+
+                <div class="requirement-item" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px; background: #f8f9fa; border-radius: 6px;">
+                    <input type="checkbox" id="reviewedVideos" onchange="updateChecklist()" {% if planning_checklist.reviewed_videos %}checked{% endif %}>
+                    <label for="reviewedVideos" style="margin: 0;">Reviewed Video Files</label>
+                </div>
+
+                <div class="requirement-item" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px; background: #f8f9fa; border-radius: 6px;">
+                    <input type="checkbox" id="reviewedDocuments" onchange="updateChecklist()" {% if planning_checklist.reviewed_documents %}checked{% endif %}>
+                    <label for="reviewedDocuments" style="margin: 0;">Reviewed Documents</label>
+                </div>
+
+                <div class="requirement-item" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px; background: #f8f9fa; border-radius: 6px;">
+                    {% if can_create_plan %}
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        <span style="color: var(--success);">Created at least one plan (3+ communications done)</span>
+                    {% else %}
+                        <i class="fas fa-times-circle" style="color: var(--error);"></i>
+                        <span style="color: var(--error);">Need 3+ communications to create a plan</span>
+                    {% endif %}
+                </div>
+
+                <!-- ENHANCEMENT: Show days requirement only for non-registration stages -->
+                {% if current_stage.program_stage.stage_code != 'registration' %}
+                <div class="requirement-item" style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px; background: #f8f9fa; border-radius: 6px;">
+                    {% if can_complete_planning %}
+                        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        <span style="color: var(--success);">Minimum 3 days in current stage completed ({{ days_in_current_stage }} days)</span>
+                    {% else %}
+                        <i class="fas fa-times-circle" style="color: var(--error);"></i>
+                        <span style="color: var(--error);">Need minimum 3 days in current stage (currently {{ days_in_current_stage }} days)</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <div class="completion-status" style="margin-top: 12px; padding: 10px; border-radius: 6px; background: #e8f5e8; display: none;" id="stageCompletionStatus">
+                    <i class="fas fa-check-circle" style="color: var(--success); margin-right: 8px;"></i>
+                    <span>All requirements completed! You can now complete this stage.</span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="hidePopup('planning-checklist-popup')">
+                    Cancel
+                </button>
+                <button class="btn btn-primary " onclick="completePlanningStage()" id="finalCompleteBtn" disabled>
+                    Complete Stage
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Stage Change Popup -->
+<div id="stage-change-popup" class="popup-overlay">
+    <div class="popup">
+        <div class="popup-header">
+            <span>Change Current Stage</span>
+            <span class="popup-close" onclick="hidePopup('stage-change-popup')">&times;</span>
+        </div>
+        <div class="popup-content">
+            <p style="margin-bottom: 16px; font-size: 13px;">Select a new stage to activate:</p>
+
+            <div class="stage-list" style="max-height: 300px; overflow-y: auto;">
+                {% for stage in all_stages %}
+                    <div class="stage-message {% if stage.status == 'active' %}active{% elif stage.status == 'completed' %}completed{% endif %}"
+                         style="margin-bottom: 8px; cursor: pointer;"
+                         onclick="selectStage('{{ stage.program_stage.stage_code }}', '{{ stage.program_stage.stage_name }}')">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>{{ stage.program_stage.stage_name }}</strong>
+                                <p style="font-size: 12px; margin: 2px 0;">{{ stage.program_stage.description }}</p>
+                            </div>
+                            <span class="stage-status status-{{ stage.status }}">
+                                {{ stage.status|title }}
+                            </span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee;">
+                <button class="btn btn-secondary" onclick="hidePopup('stage-change-popup')">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary" onclick="changeStage()" id="changeStageBtn" disabled>
+                    Change to Selected Stage
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+// UTC Time Conversion Function
+function convertUTCTimesToLocal() {
+    const timeElements = document.querySelectorAll('.message-time[data-utc-time]');
+
+    timeElements.forEach(element => {
+        const utcTime = element.getAttribute('data-utc-time');
+        if (utcTime) {
+            try {
+                const localTime = new Date(utcTime).toLocaleTimeString('en-US', {
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                });
+                element.textContent = localTime;
+            } catch (e) {
+                console.error('Error converting time:', e);
+            }
+        }
+    });
+}
+
+// Call when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    convertUTCTimesToLocal();
+});
+
+
+    function viewAllFiles() {
+    const businessId = getBusinessId();
+    if (!businessId) {
+        alert('Invalid business ID');
+        return;
+    }
+    window.open(`/aptibo/aptiboship/${businessId}/files/`, '');
+}
+</script>
+<script>
+// Add click prevention for disabled sidebar icons
+document.addEventListener('DOMContentLoaded', function() {
+    const disabledIcons = document.querySelectorAll('.business-icon.disabled');
+
+    disabledIcons.forEach(icon => {
+        icon.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+    });
+});
+</script>
+
+<script>
+    function closeAgeRestriction() {
+    document.getElementById('ageRestrictionOverlay').style.display = 'none';
+}
+
+// Optional: Close when clicking outside the popup
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('age-restriction-overlay')) {
+        closeAgeRestriction();
+    }
+});
+</script>
+<!-- Age Restriction Overlay -->
+{% if not is_service_allowed %}
+<div class="age-restriction-overlay" id="ageRestrictionOverlay">
+    <div class="age-restriction-popup">
+        <h3>
+            <i class="fas fa-clock"></i>
+            Insufficient Data Alert
+        </h3>
+        <p>
+            {{ age_restriction_message }}<br>
+            <strong>Days passed: {{ days_passed }}/7</strong><br/>
+            <strong>Prefer Continue Chat on <in></in> <br/>
+                 WHATSAPP</strong>
+        </p>
+        <p style="font-size: 13px; color: var(--gray);">
+            You can still view business information and explore available features,
+            but the functionality will be available after 7 days.
+
+        </p>
+        <button class="age-restriction-close" onclick="closeAgeRestriction()">
+            I Understand
+        </button>
+    </div>
+</div>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,1148 @@
+
+{% extends 'site_base.html' %}
+{% load static %}
+{% block title %}Aptibo{% endblock %}
+{% block styles %}
+  <style>
+    /* Updated Navbar and Language Toggle Styles */
+
+    /* Original Styles Below (Preserved Exactly) */
+    .malayalam-text h3,
+    .malayalam-text h4,
+    .malayalam-text h5,
+    .malayalam-text h6 {
+        font-size: 1.2em;
+    }
+    .malayalam-text h2,
+    .malayalam-text h1{
+    font-size: 2.2em;
+    }
+    .malayalam-text .aptibo-description,
+    .malayalam-text .aptibo-vision-description {
+        font-size: .8em;
+    }
+
+    .malayalam-text p,
+    .malayalam-text li,
+    .malayalam-text .description,
+    .malayalam-text .subheading
+    {
+        font-size: 1.2em;
+    }
+
+    .malayalam-text .dynamic-text {
+        font-size: 2.5rem;
+    }
+
+    /* Hero Section - Minimal Background */
+    .hero {
+        height: calc(100vh - 30px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        background: var(--white);
+        position: relative;
+        overflow: hidden;
+        margin-top: 30px;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 10%, transparent 50%);
+        z-index: -1;
+        animation: pulseBackground 6s infinite alternate;
+    }
+
+    @keyframes pulseBackground {
+        0% { transform: scale(1); opacity: 0.1; }
+        100% { transform: scale(1.2); opacity: 0.2; }
+    }
+
+    .hero-content {
+        max-width: 800px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .dynamic-text {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--dark);
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+    }
+
+    .subheading {
+        font-size: 1.25rem;
+        color: #64748B;
+        margin-bottom: 2.5rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cta-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        background: var(--primary);
+        color: var(--white);
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: transform 0.3s ease, background 0.3s ease;
+        font-weight: 500;
+    }
+
+    .cta-button:hover {
+        transform: translateY(-3px);
+        background: var(--secondary);
+    }
+
+    .about-section {
+        min-height: 80vh;
+        margin-top: 100px;
+        background-image: url('image/aptibo-about-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-blend-mode: overlay;
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .aptibo-section, .aptibo-info-section, .aptibo-vision-section {
+        background-color: #f8f8f8;
+        padding: 50px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container, .aptibo-info-container, .aptibo-vision-container {
+        max-width: 600px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .main-heading, .aptibo-main-heading, .aptibo-vision-heading {
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 12px;
+        color: #222;
+    }
+
+    .sub-heading, .aptibo-sub-heading {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .description, .aptibo-description, .aptibo-vision-description {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #444;
+        text-align: justify;
+        margin-bottom: 15px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .aptibo-description-list {
+        list-style-type: disc;
+        text-align: left;
+        max-width: 700px;
+        margin: 0 auto;
+        padding-left: 20px;
+    }
+
+    .aptibo-description-list li {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #444;
+        margin-bottom: 10px;
+    }
+
+    /* Enhanced Why Choose Us Section */
+    .aptibo-info-section {
+        background-color: var(--white);
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .aptibo-info-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .aptibo-main-heading {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--dark);
+        margin-bottom: 2rem;
+    }
+
+    .aptibo-description-list {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .aptibo-description-list li {
+        background: var(--light);
+        margin: 1rem 0;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .aptibo-description-list li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .aptibo-sub-heading {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .aptibo-description {
+        font-size: 1rem;
+        color: var(--dark);
+        line-height: 1.6;
+    }
+
+    /* Enhanced Vision Statement Section */
+       .aptibo-vision-section {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(15, 186, 129, 0.1));
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--dark);
+    border-radius: 12px;
+    margin: 4rem auto;
+    max-width: 1200px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.aptibo-vision-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.aptibo-vision-heading {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+}
+
+.aptibo-vision-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--dark);
+    opacity: 0.9;
+}
+
+    .slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide-group {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    color: grey;
+    border: none;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.prev:hover, .next:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+}
+
+.prev:active, .next:active {
+    transform: translateY(-50%) scale(0.95);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+@media (max-width: 768px) {
+    .slider-container {
+        width: 100%;
+        height: auto;
+        border-radius: 0;
+    }
+
+    .slide {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        border-radius: 0;
+    }
+
+    .prev, .next {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
+    .features {
+        background: var(--light);
+        position: relative;
+        z-index: 2;
+        padding-top: 4rem;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        padding: 2rem;
+        background: var(--white);
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+    }
+
+    .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .feature-card p {
+        color: #64748B;
+    }
+
+
+    /* Mobile adjustments for navbar and toggle */
+    .nav {
+        padding: 0.75rem 1rem;
+        height: 60px;
+    }
+
+    .language-toggle {
+        top: 60px;
+        right: 15px;
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+
+    main {
+        margin-top: 30px;
+    }
+
+    .hero {
+        height: calc(100vh - 30px);
+        margin-top: 30px;
+    }
+
+    .logo-container {
+        max-width: 120px;
+    }
+
+    .dynamic-text {
+        font-size: 2.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 1rem;
+    }
+}
+
+    .logo-robot-container {
+        position: relative;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .robot-image {
+        width: 100px;
+        height: auto;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    .video-popup-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .video-popup-content {
+        position: relative;
+        background: #fff;
+        width: 90%;
+        max-width: 800px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        color: white;
+        font-size: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        background: rgba(0,0,0,0.5);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+        .video-popup-content {
+            width: 95%;
+            padding: 10px;
+        }
+        .close-btn {
+            top: -10px;
+            right: -10px;
+            width: 30px;
+            height: 30px;
+            font-size: 24px;
+        }
+    }
+
+    /* WhatsApp Button Styles */
+    .whatsapp-button {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #25D366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        text-align: center;
+        font-size: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .whatsapp-button:hover {
+        background-color: #128C7E;
+        transform: scale(1.1);
+    }
+
+    .whatsapp-button i {
+        margin-top: 2px;
+    }
+
+    @media (max-width: 768px) {
+        .whatsapp-button {
+            width: 50px;
+            height: 50px;
+            font-size: 25px;
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+          /* YouTube Demo Section Styles */
+    .youtube-demo-section {
+        background: linear-gradient(135deg, var(--light) 0%, var(--white) 100%);
+        padding: 5rem 2rem;
+        text-align: center;
+    }
+
+    .youtube-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .youtube-heading {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 1rem;
+        letter-spacing: -0.5px;
+    }
+
+    .youtube-subtitle {
+        font-size: 1.2rem;
+        color: #64748B;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .video-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 3rem;
+    }
+
+    .video-container-embed {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-container-embed:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .video-container-embed::before {
+        content: '';
+        display: block;
+        padding-top: 56.25%; /* 16:9 aspect ratio */
+    }
+
+    .video-container-embed iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .video-cta {
+        background: var(--white);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .cta-text {
+        font-size: 1.1rem;
+        color: var(--dark);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    .demo-cta-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        background: var(--primary);
+        color: var(--white);
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .demo-cta-button:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .youtube-demo-section {
+            padding: 3rem 1rem;
+        }
+
+        .youtube-heading {
+            font-size: 2rem;
+        }
+
+        .youtube-subtitle {
+            font-size: 1rem;
+            padding: 0 1rem;
+        }
+
+        .video-container-embed {
+            border-radius: 12px;
+        }
+
+        .video-cta {
+            padding: 1.5rem;
+            margin: 0 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .youtube-heading {
+            font-size: 1.75rem;
+        }
+
+        .demo-cta-button {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.9rem;
+        }
+    }
+          /* Font Consistency Enhancements */
+    .dynamic-text, .youtube-heading, .aptibo-main-heading, .aptibo-vision-heading {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .subheading, .youtube-subtitle, .description, .aptibo-description,
+    .aptibo-vision-description, .cta-text {
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Adjust specific font sizes for consistency */
+    .subheading {
+        font-size: 1.1rem; /* Slightly smaller */
+    }
+
+    .feature-card p {
+        font-size: 0.9rem; /* Smaller feature descriptions */
+    }
+
+    .aptibo-vision-description {
+        font-size: 1.1rem; /* Adjusted for smaller base */
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Navbar -->
+    <button class="language-toggle" id="languageToggle" style="display:none;cd">Malayalam</button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hom">
+        <div class="hero-content">
+            <h1 class="dynamic-text ai-pulse" data-translate="heroTitle">
+                Transform Your Business with
+                <span class="ai-text">AI</span>
+            </h1>
+            <p class="subheading" data-translate="heroSub">
+                Aptibo is an AI-powered business ecosystem built to act like Pocket CEO for every Entrepreneur—connecting people, software, and decisions into one intelligent flow. It simply assists to fulfill vision with proper plans,execution,insights and evaluation.
+            </p>
+            <button class="cta-button" onclick="window.open('https://wa.me/message/BVZ72N3AENSQA1', '_blank')">
+                <i class="fab fa-whatsapp"></i> Try Now
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section max-w-6xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="relative">
+                <img src="images/aptibo_web_logo-01.png" alt="About Aptibo" class="rounded-lg">
+            </div>
+            <div>
+                <h1 class="text-3xl font-family mb-4">Welcome to Aptibo</h1>
+                <h2 class="text-3xl font-semibold mb-4">Your AI Partner for Business Success!</h2>
+                <p class="text-gray-600 mb-4">
+                    At Aptibo, we empower business owners to streamline operations, maximize productivity, and accelerate growth with intelligent, personalized AI solutions.
+                    Built for businesses in Kerala and beyond, our smart tools put the power of advanced technology directly at your fingertips—simple, practical, and ready to drive results.
+
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slider Section -->
+     <!-- Slider Section -->
+        <section class="slider-section" style="display:none;">
+            <div class="slider-heading">
+                <h2 class="text-3xl font-semibold text-center mb-4">Your Growth, Powered by AI</h2>
+                <p class="text-gray-600 text-center mb-8">From daily operations to big-picture strategy, discover how Aptibo turns challenges into opportunities with intelligent solutions.
+                </p>
+            </div>
+             <div class="slider-container" >
+        <div class="slider">
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide1.jpg' %}">
+                    <img src="{% static 'images/slide1.jpg' %}" class="slide" alt="Slide 1">
+                </picture>
+            </div>
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide2.jpg' %}">
+                    <img src="{% static 'images/slide2.jpg' %}" class="slide" alt="Slide 2">
+                </picture>
+            </div>
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide3.jpg' %}">
+                    <img src="{% static 'images/slide3.jpg' %}" class="slide" alt="Slide 3">
+                </picture>
+            </div>
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide4.jpg' %}">
+                    <img src="{% static 'images/slide4.jpg' %}" class="slide" alt="Slide 3">
+                </picture>
+            </div>
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide5.jpg' %}">
+                    <img src="{% static 'images/slide5.jpg' %}" class="slide" alt="Slide 3">
+                </picture>
+            </div>
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide6.jpg' %}">
+                    <img src="{% static 'images/slide6.jpg' %}" class="slide" alt="Slide 3">
+                </picture>
+            </div>
+            <div class="slide-group">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="{% static 'images/mobileslide7.jpg' %}">
+                    <img src="{% static 'images/slide7.jpg' %}" class="slide" alt="Slide 3">
+                </picture>
+            </div>
+        </div>
+        <button class="prev" onclick="prevSlide()">&#10094;</button>
+        <button class="next" onclick="nextSlide()">&#10095;</button>
+    </div>
+        </section>
+    <section class="youtube-demo-section">
+        <div class="youtube-container">
+            <h3 class="youtube-heading" data-translate="demoHeading">Your Growth, Powered by AI</h3>
+            <p class="youtube-subtitle" data-translate="demoSubtitle">From daily operations to big-picture strategy, discover how Aptibo turns challenges into opportunities with intelligent solutions.</p>
+
+            <div class="video-wrapper">
+                <div class="video-container-embed">
+                    <!-- Replace YOUR_VIDEO_ID with your actual YouTube video ID -->
+                    <iframe
+                        src="https://www.youtube.com/embed/RYnAU7UGzz8?si=7UXl8yB_qZ9doPNM"
+                        title="Aptibo- The Pocket CEO"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="video-cta">
+                <p class="cta-text" data-translate="demoCta">Ready to experience the power of AI?</p>
+                <button class="demo-cta-button" onclick="window.open('https://wa.me/message/BVZ72N3AENSQA1', '_blank')">
+                    <i class="fab fa-whatsapp"></i> Try Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+        <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-brain feature-icon"></i>
+                <h3>Predictive Intelligence</h3>
+                <p>Stay ahead with data-driven insights powered by advanced deep learning analytics.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt feature-icon"></i>
+                <h3>Risk Management & Support</h3>
+                <p>Minimize uncertainty with expert-driven analysis and tailored strategies that safeguard sustainable growth.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-rocket feature-icon"></i>
+                <h3>Scalable Growth Strategies</h3>
+                <p>Unlock new opportunities with targeted expansion plans, resource optimization, and expert-led improvements for consistent success.</p>
+            </div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-bullseye feature-icon"></i>
+                <h3>Vision-to-Action Alignment</h3>
+                <p>Bridge the gap between big-picture vision and everyday execution with proven frameworks and strategic planning.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-robot feature-icon"></i>
+                <h3>Automated Workflows</h3>
+                <p>Streamline operations through intelligent process automation and AI-driven efficiency.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-tools feature-icon"></i>
+                <h3>System Optimization</h3>
+                <p>Implement and fine-tune advanced business systems to maximize efficiency, productivity, and performance.</p>
+            </div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-lightbulb feature-icon"></i>
+                <h3>Smart Machine Learning</h3>
+                <p>AI models that continuously learn and adapt in real time—making your business smarter every day.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-leaf feature-icon"></i>
+                <h3>Sustainable Business Models</h3>
+                <p>Future-proof your enterprise with long-term strategies for resilience, adaptability, and operational stability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aptibo Info Section -->
+        <!-- Aptibo Info Section -->
+    <section class="aptibo-info-section">
+        <div class="aptibo-info-container">
+            <h1 class="aptibo-main-heading" data-translate="aptiboTitle">Why Aptibo?</h1>
+            <ul class="aptibo-description-list">
+                <li>
+                    <h5 class="aptibo-sub-heading" data-translate="aptiboSub1">Smarter Support, Powered by AI</h5>
+                    <p class="aptibo-description" data-translate="aptiboDesc1">Cut the clutter—our intelligent tools handle the repetitive work so you can focus on growth.</p>
+                </li>
+                <li>
+                    <h5 class="aptibo-sub-heading" data-translate="aptiboSub2">Solutions That Fit You</h5>
+                    <p class="aptibo-description" data-translate="aptiboDesc2">No cookie-cutter fixes. Every Aptibo solution is designed around your unique goals and challenges.</p>
+                </li>
+                <li>
+                    <h5 class="aptibo-sub-heading" data-translate="aptiboSub3">The Choice of Entrepreneurs</h5>
+                    <p class="aptibo-description" data-translate="aptiboDesc3">From vision to execution, we simplify growth and deliver results you can trust.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <!-- YouTube Demo Section -->
+
+
+    <!-- Vision Section -->
+    <section class="aptibo-vision-section">
+        <div class="aptibo-vision-container">
+            <h5 class="aptibo-vision-heading" data-translate="visionHeading">Vision Statement</h5>
+            <p class="aptibo-vision-description" data-translate="visionDescription">
+                To revolutionize business ownership globally by empowering organizations with AI-driven solutions that harmonize work and life with a balanced integration of people and technology for sustainable success.
+            </p>
+        </div>
+    </section>
+
+<!--    <div class="video-popup-overlay" id="videoPopup">-->
+<!--        <div class="video-popup-content">-->
+<!--            <span class="close-btn">&times;</span>-->
+<!--            <div class="video-container">-->
+<!--                &lt;!&ndash; Replace with your actual video embed code &ndash;&gt;-->
+<!--                <iframe width="560" height="315" src="https://www.youtube.com/embed/your-video-id"-->
+<!--                        frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope"-->
+<!--                        allowfullscreen></iframe>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+    <!-- WhatsApp Button -->
+<!--    <a href="https://wa.me/message/BVZ72N3AENSQA1" class="whatsapp-button" target="_blank">-->
+<!--        <i class="fab fa-whatsapp"></i>-->
+<!--    </a>-->
+{% endblock %}
+
+{% block scripts %}
+    <script>
+    // Ensure DOM is loaded before executing
+    document.addEventListener('DOMContentLoaded', () => {
+        // Translation configuration
+        const translations = {
+            // Hero Section
+            heroTitle: "AI-യുടെ സഹായത്തോടെ നിങ്ങളുടെ ബിസിനെസ്സ് പരിവർത്തനം ചെയ്യുക",
+            heroSub: "സംരംഭങ്ങൾക്കായുള്ള അടുത്ത തലമുറയിലെ AI പരിഹാരങ്ങൾ...",
+
+            // Navigation
+            navPricing: "വിലനിർണ്ണയം",
+            navSolutions: "പരിഹാരങ്ങൾ",
+            navContact: "ബന്ധപ്പെടുക",
+
+            // Features
+            feature1: "മെഷീൻ ലേണിംഗ്",
+            feature1Desc: "യഥാർത്ഥ സമയത്തിൽ പഠിക്കുന്നതും ഒത്തുചേരുന്നതുമായ നാഡീജാലങ്ങൾ",
+
+            // Aptibo Section
+           // Update these translations in the translations object
+            aptiboTitle: "എന്തുകൊണ്ട് Aptibo?",
+            aptiboSub1: "AI-ചാലിതമായ ഇന്റലിജന്റ് സപ്പോർട്ട്",
+            aptiboSub2: "നിങ്ങൾക്ക് അനുയോജ്യമായ പരിഹാരങ്ങൾ",
+            aptiboSub3: "സംരംഭകരുടെ തിരഞ്ഞെടുപ്പ്",
+            aptiboDesc1: "ആവർത്തിച്ചുള്ള ജോലികൾ ഞങ്ങളുടെ ഇന്റലിജന്റ് ടൂളുകൾ കൈകാര്യം ചെയ്യുന്നു, വളർച്ചയിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കാൻ നിങ്ങൾക്ക് സാധിക്കും.",
+            aptiboDesc2: "സാധാരണ പരിഹാരങ്ങളല്ല. നിങ്ങളുടെ അദ്വിതീയ ലക്ഷ്യങ്ങളും വെല്ലുവിളികളും കണക്കിലെടുത്താണ് ഓരോ Aptibo പരിഹാരവും രൂപകൽപ്പന ചെയ്തിരിക്കുന്നത്.",
+            aptiboDesc3: "ദർശനത്തിൽ നിന്ന് പ്രവർത്തനം വരെ, ഞങ്ങൾ വളർച്ച ലളിതമാക്കുകയും നിങ്ങൾക്ക് വിശ്വസിക്കാവുന്ന ഫലങ്ങൾ നൽകുകയും ചെയ്യുന്നു.",
+
+
+            feature1: "പ്രെഡിക്റ്റീവ് ഇന്റലിജൻസ്",
+            feature1Desc: "അഡ്വാൻസ്ഡ് ഡീപ് ലേണിംഗ് അനലിറ്റിക്സ് ഉപയോഗിച്ചുള്ള ഡാറ്റ-ചാലിത ഉൾദർശനങ്ങൾ ഉപയോഗിച്ച് മുന്നിൽ നിൽക്കുക",
+            feature2: "റിസ്ക് മാനേജ്മെന്റ് & സപ്പോർട്ട്",
+            feature2Desc: "വിദഗ്ധ-ചാലിത വിശകലനവും സുസ്ഥിര വളർച്ച സുരക്ഷിതമാക്കുന്ന തന്ത്രങ്ങളും ഉപയോഗിച്ച് അനിശ്ചിതത്വം കുറയ്ക്കുക",
+            feature3: "സ്കെയിലബിൾ ഗ്രോത്ത് സ്ട്രാറ്റജികൾ",
+
+
+            // Add to the translations object in site_home.html
+            demoHeading: "Aptibo പ്രവർത്തനത്തിൽ കാണുക",
+            demoSubtitle: "ബിസിനസ്സ് പ്രവർത്തനങ്ങൾ മാറ്റമുണ്ടാക്കുന്ന ഞങ്ങളുടെ AI-ചാലിത പരിഹാരങ്ങൾ കാണുക",
+            demoCta: "AI-യുടെ ശക്തി അനുഭവിക്കാൻ തയ്യാറാണോ?",
+
+            // Vision Section
+            visionHeading: "ദർശനം",
+            visionDescription: "ജോലിയും ജീവിതവും സമന്വയിപ്പിക്കുന്ന AI-ചാലിത പരിഹാരങ്ങൾ ഉപയോഗിച്ച് ലോകമെമ്പാടുമുള്ള ബിസിനസ്സ് ഉടമകളെ വിപ്ലവകരമായി മാറ്റാൻ, ആളുകളും സാങ്കേതികവിദ്യയും സമന്വയിപ്പിച്ച് സുസ്ഥിര വിജയം നേടുന്നതിന്.",
+
+            // Dynamic verbs
+            dynamicVerbs: [
+                "പുതുമുഖം",
+                "പരിവർത്തനം",
+                "മെച്ചപ്പെടുത്തുക",
+                "മുൻകൂട്ടി പ്രവചിക്കുക",
+                "യാന്ത്രികമാക്കുക"
+            ],
+        };
+
+        // System variables
+        let isMalayalam = false;
+        let currentVerb = 0;
+        const originalTexts = {};
+        const englishVerbs = ['Vision', 'Plan', 'Execution','insights', 'Evaluation', 'Fulfillment'];
+        const dynamicText = document.querySelector('.dynamic-text');
+        const toggleButton = document.getElementById('languageToggle');
+        let textInterval = setInterval(updateDynamicText, 2000);
+
+        // Store original texts on load
+        document.querySelectorAll('[data-translate]').forEach(el => {
+            const key = el.getAttribute('data-translate');
+            originalTexts[key] = el.textContent;
+        });
+
+        // Function to apply Malayalam translations
+        function applyMalayalamTranslations() {
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                el.textContent = translations[key];
+            });
+
+            document.body.classList.add('malayalam-text');
+        }
+
+        // Update dynamic text
+        function updateDynamicText() {
+            const verbs = isMalayalam ? translations.dynamicVerbs : englishVerbs;
+            dynamicText.style.opacity = 0;
+
+            setTimeout(() => {
+                dynamicText.textContent = verbs[currentVerb];
+                dynamicText.style.opacity = 1;
+                currentVerb = (currentVerb + 1) % verbs.length;
+            }, 500);
+        }
+
+        // Toggle between Malayalam and English
+        function toggleLanguage() {
+            isMalayalam = !isMalayalam;
+
+            document.querySelectorAll('[data-translate]').forEach(el => {
+                const key = el.getAttribute('data-translate');
+                el.textContent = isMalayalam ? translations[key] : originalTexts[key];
+            });
+
+            document.body.classList.toggle('malayalam-text', isMalayalam);
+
+            clearInterval(textInterval);
+            currentVerb = 0;
+            updateDynamicText();
+            textInterval = setInterval(updateDynamicText, 2000);
+
+            toggleButton.textContent = isMalayalam ? "English" : "മലയാളം";
+        }
+
+        // Add click event listener
+        toggleButton.addEventListener('click', toggleLanguage);
+    });
+
+    // Video Popup Functionality
+    document.querySelectorAll('.step1').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('videoPopup').style.display = 'flex';
+        });
+    });
+
+    // Close Popup
+    document.querySelector('.close-btn').addEventListener('click', () => {
+        document.getElementById('videoPopup').style.display = 'none';
+    });
+
+    // Close when clicking outside
+    window.onclick = function(event) {
+        const popup = document.getElementById('videoPopup');
+        if (event.target == popup) {
+            popup.style.display = 'none';
+        }
+    }
+
+    // Make toggleMenu globally accessible
+    function toggleMenu() {
+        const navLinks = document.getElementById('navLinks');
+        navLinks.classList.toggle('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Feature card animations
+        document.querySelectorAll('.feature-card').forEach((card) => {
+            card.style.opacity = 0;
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Image load handling
+        document.querySelectorAll('.original-size-image').forEach(img => {
+            img.addEventListener('load', () => img.classList.add('loaded'));
+            if (img.complete) img.classList.add('loaded');
+        });
+    });
+
+    let currentIndex = 0;
+    const slider = document.querySelector('.slider');
+    const slides = document.querySelectorAll('.slide-group');
+    const totalSlides = slides.length;
+
+    // Function to show the current slide
+    function showSlide(index) {
+        if (index >= totalSlides) {
+            currentIndex = 0;
+        } else if (index < 0) {
+            currentIndex = totalSlides - 1;
+        } else {
+            currentIndex = index;
+        }
+
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    // Function to go to the next slide
+    function nextSlide() {
+        showSlide(currentIndex + 1);
+    }
+
+    // Function to go to the previous slide
+    function prevSlide() {
+        showSlide(currentIndex - 1);
+    }
+    </script>
+{% endblock %}

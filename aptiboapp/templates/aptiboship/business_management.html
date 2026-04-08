@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Business Data - Aptiboship</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+/* Compact Mobile Design - ENHANCEMENT STYLES ONLY */
+.container {
+    max-width: 100%;
+    margin: 10px auto;
+}
+
+.header {
+    padding: 15px;
+}
+
+.header h1 {
+    font-size: 20px;
+    margin: 0 0 5px 0;
+}
+
+.header p {
+    font-size: 13px;
+}
+
+.content {
+    padding: 15px;
+}
+
+/* Compact Form Styles */
+.form-section {
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.form-section h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.form-control {
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.field-help {
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Compact Status Card */
+.status-card {
+    padding: 15px;
+    margin-bottom: 15px;
+    cursor: pointer; /* Make it clickable for popup */
+}
+
+.status-header {
+    margin-bottom: 8px;
+}
+
+.status-header h3 {
+    font-size: 16px;
+}
+
+.status-message {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* Compact Action Buttons */
+.action-buttons {
+    margin-top: 20px;
+    padding-top: 15px;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 16px;
+    font-size: 13px;
+}
+
+/* Compact Alert */
+.alert {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+/* HIDE EXISTING PROGRAM DATA */
+.existing-data-section {
+    display: none !important;
+}
+
+/* Status Popup Overlay Styles */
+.status-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+    padding: 20px;
+}
+
+.status-popup-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.popup-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #888888;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-close:hover {
+    background: #f5f5f5;
+}
+
+.popup-header {
+    margin-bottom: 15px;
+    padding-right: 30px;
+}
+
+.popup-header h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.compact-data-counts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.compact-count-item {
+    text-align: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.compact-count-number {
+    font-size: 18px;
+    font-weight: 600;
+    color: #25D366;
+}
+
+.compact-count-label {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .status-popup-content {
+        padding: 15px;
+        margin: 10px;
+    }
+}
+</style>
+
+    <style>
+        /* AI Progress Overlay Styles */
+.progress-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.progress-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.progress-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.progress-text {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.progress-subtext {
+    font-size: 14px;
+    color: var(--gray);
+}
+    </style>
+
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #5458F7;
+            --light: #F7F7F7;
+            --dark: #333333;
+            --gray: #888888;
+            --error: #FF4757;
+            --success: #2ED573;
+            --warning: #FFA502;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .back-button {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        /* Status Cards */
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .status-card.warning {
+            border-left-color: var(--warning);
+            background: #fffaf0;
+        }
+
+        .status-card.error {
+            border-left-color: var(--error);
+            background: #fff5f5;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .status-header i {
+            font-size: 20px;
+        }
+
+        .status-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .status-message {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .data-counts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .count-item {
+            text-align: center;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .count-number {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .count-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* Form Styles */
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #fcfcfc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+        }
+
+        .form-control.incomplete {
+            border-color: var(--error);
+            background: rgba(255, 71, 87, 0.02);
+        }
+
+        .field-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 8px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--error);
+            font-weight: 500;
+        }
+
+        .field-help {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e9edef;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff3742;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-1px);
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background: #fffaf0;
+            border-left-color: var(--warning);
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #fff5f5;
+            border-left-color: var(--error);
+            color: #721c24;
+        }
+
+        .alert-success {
+            background: #f0fff4;
+            border-left-color: var(--success);
+            color: #155724;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .data-counts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h1><i class="fas fa-business-time"></i> Manage Business Data</h1>
+            <p>{{ business.business_name }} - APTIBO AI </p>
+        </div>
+
+        <div class="content">
+            {% if error %}
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                </div>
+            {% else %}
+                <!-- Business Status Card -->
+                <div class="status-card {% if not completeness_check.is_complete %}error{% endif %}">
+                    <div class="status-header">
+                        <i class="fas {% if completeness_check.is_complete %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                        <h3>Business Profile Status</h3>
+                    </div>
+                    <div class="status-message">
+                        <strong>{{ completeness_check.message }}</strong>
+                        <p>Current Stage: {{ completeness_check.current_stage|title }}</p>
+                    </div>
+
+                    {% if not completeness_check.is_complete %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Required fields missing:</strong>
+                            <ul style="margin: 8px 0 0 20px;">
+                                {% for field in completeness_check.missing_fields %}
+                                    <li>{{ field }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Existing Data Warning -->
+               <!-- Replace the existing "Existing Data Warning" section with this: -->
+<!--{% if show_reset_warning %}-->
+<!--    <div class="status-card warning" style="display:none;">-->
+<!--        <div class="status-header">-->
+<!--            <i class="fas fa-database"></i>-->
+<!--            <h3>Existing Program Data</h3>-->
+<!--        </div>-->
+<!--        <div class="status-message">-->
+<!--            <p>This business already has program data. Updating business details may affect existing program progress.</p>-->
+<!--        </div>-->
+
+<!--        <div class="data-counts">-->
+<!--            <div class="count-item">-->
+<!--                <div class="count-number">{{ data_counts.stages_count }}</div>-->
+<!--                <div class="count-label">Stages</div>-->
+<!--            </div>-->
+<!--            <div class="count-item">-->
+<!--                <div class="count-number">{{ data_counts.communications_count }}</div>-->
+<!--                <div class="count-label">Communications</div>-->
+<!--            </div>-->
+<!--            <div class="count-item">-->
+<!--                <div class="count-number">{{ data_counts.plans_count }}</div>-->
+<!--                <div class="count-label">Plans</div>-->
+<!--            </div>-->
+<!--            <div class="count-item">-->
+<!--                <div class="count-number">{{ data_counts.progress_count }}</div>-->
+<!--                <div class="count-label">Progress</div>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <div class="alert alert-danger">-->
+<!--            <i class="fas fa-radiation"></i>-->
+<!--            <strong>Warning:</strong> If you update business details, you may need to reset all program data to ensure consistency.-->
+<!--        </div>-->
+<!--    </div>-->
+<!--{% endif %}-->
+
+                <!-- Business Data Form -->
+                <div class="form-section">
+                    <h3><i class="fas fa-edit"></i> Update Business Information</h3>
+
+                    <form method="post" id="businessDataForm" onsubmit="return handleFormSubmit()">
+                        {% csrf_token %}
+
+<!--                        <div class="form-group">-->
+<!--                            <label for="business_name">-->
+<!--                                Business Name-->
+<!--                                {% if 'Business Name' in completeness_check.missing_fields %}-->
+<!--                                    <span class="field-indicator">-->
+<!--                                        <i class="fas fa-exclamation-circle"></i> Required-->
+<!--                                    </span>-->
+<!--                                {% endif %}-->
+<!--                            </label>-->
+<!--                            <input type="text" class="form-control {% if 'Business Name' in completeness_check.missing_fields %}incomplete{% endif %}"-->
+<!--                                   id="business_name" name="business_name"-->
+<!--                                   value="{{ business.business_name|default:'' }}"-->
+<!--                                   placeholder="Enter your business name" required>-->
+<!--                            <div class="field-help">The official name of your business</div>-->
+<!--                        </div>-->
+
+                        <div class="form-group">
+        <label for="business_name">Business Name</label>
+        <input type="text" class="form-control"
+               id="business_name" name="business_name"
+               value="{{ business.business_name|default:'' }}"
+               placeholder="Enter your business name" required>
+        <div class="field-help">The official name of your business</div>
+    </div>
+
+    <div class="form-group">
+        <label for="aptibo_stage">Business Stage</label>
+        <select class="form-control" id="aptibo_stage" name="aptibo_stage">
+            <option value="planning" {% if business.aptibo_stage == 'planning' %}selected{% endif %}>Planning Stage</option>
+            <option value="started" {% if business.aptibo_stage == 'started' %}selected{% endif %}>Started Business/</option>
+            <option value="about to start" {% if business.aptibo_stage == 'about to start' %}selected{% endif %}>About to start</option>
+<!--            <option value="established" {% if business.aptibo_stage == 'established' %}selected{% endif %}>Established Business</option>-->
+        </select>
+        <div class="field-help">Current stage of your business development</div>
+    </div>
+
+                        <div class="form-group">
+                            <label for="location">
+                                Main Location
+                                {% if 'Main Location of Service Offering' in completeness_check.missing_fields %}
+                                    <span class="field-indicator">
+                                        <i class="fas fa-exclamation-circle"></i> Required
+                                    </span>
+                                {% endif %}
+                            </label>
+                            <input type="text" class="form-control {% if 'Main Location of Service Offering' in completeness_check.missing_fields %}incomplete{% endif %}"
+                                   id="location" name="location"
+                                   value="{{ business.location|default:'' }}"
+                                   placeholder="Enter main business location" required>
+                            <div class="field-help">Primary location where you operate your business</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="main_products_service">
+                                Products/Services
+                                {% if 'Main Products/Services Offered' in completeness_check.missing_fields %}
+                                    <span class="field-indicator">
+                                        <i class="fas fa-exclamation-circle"></i> Required
+                                    </span>
+                                {% endif %}
+                            </label>
+                            <textarea class="form-control {% if 'Main Products/Services Offered' in completeness_check.missing_fields %}incomplete{% endif %}"
+                                      id="main_products_service" name="main_products_service"
+                                      rows="3" placeholder="Describe your main products or services" required>{{ business.main_products_service|default:'' }}</textarea>
+                            <div class="field-help">Detailed description of what your business offers</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time_like_to_spend">
+                                Time Commitment
+                                {% if 'Time You' in completeness_check.missing_fields.0 %}
+                                    <span class="field-indicator">
+                                        <i class="fas fa-exclamation-circle"></i> Required
+                                    </span>
+                                {% endif %}
+                            </label>
+                            <input type="text" class="form-control {% if 'Time You' in completeness_check.missing_fields.0 %}incomplete{% endif %}"
+                                   id="time_like_to_spend" name="time_like_to_spend"
+                                   value="{{ business.time_like_to_spend|default:'' }}"
+                                   placeholder="e.g., 4 hours daily, 20 hours weekly" required>
+                            <div class="field-help">How much time can you dedicate to business activities?</div>
+                        </div>
+
+                        {% if not is_planning_stage %}
+                            <div class="form-group">
+                                <label for="total_staff">
+                                    Team Members
+                                    {% if 'Number of Team Members' in completeness_check.missing_fields %}
+                                        <span class="field-indicator">
+                                            <i class="fas fa-exclamation-circle"></i> Required
+                                        </span>
+                                    {% endif %}
+                                </label>
+                                <input type="number" class="form-control {% if 'Number of Team Members' in completeness_check.missing_fields %}incomplete{% endif %}"
+                                       id="total_staff" name="total_staff"
+                                       value="{{ business.total_staff|default:'' }}"
+                                       placeholder="0" min="0" required>
+                                <div class="field-help">Total number of people working in your business</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="number_of_owners">
+                                    Owners/Partners
+                                    {% if 'Number of Owners/Partners' in completeness_check.missing_fields %}
+                                        <span class="field-indicator">
+                                            <i class="fas fa-exclamation-circle"></i> Required
+                                        </span>
+                                    {% endif %}
+                                </label>
+                                <input type="number" class="form-control {% if 'Number of Owners/Partners' in completeness_check.missing_fields %}incomplete{% endif %}"
+                                       id="number_of_owners" name="number_of_owners"
+                                       value="{{ business.number_of_owners|default:'' }}"
+                                       placeholder="1" min="1" required>
+                                <div class="field-help">How many owners or partners are there?</div>
+                            </div>
+                        {% endif %}
+
+                        <div class="form-group">
+                            <label for="major_customer_sectors">Customer Sectors</label>
+                            <input type="text" class="form-control"
+                                   id="major_customer_sectors" name="major_customer_sectors"
+                                   value="{{ business.major_customer_sectors|default:'' }}"
+                                   placeholder="e.g., Retail, Technology, Healthcare">
+                            <div class="field-help">Which industries or sectors do you primarily serve?</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="business_size">Business Size</label>
+                            <select class="form-control" id="business_size" name="business_size">
+                                <option value="">Select business size</option>
+                                <option value="micro" {% if business.business_size == 'micro' %}selected{% endif %}>Micro Business</option>
+                                <option value="small" {% if business.business_size == 'small' %}selected{% endif %}>Small Business</option>
+                                <option value="medium" {% if business.business_size == 'medium' %}selected{% endif %}>Medium Business</option>
+                                <option value="enterprise" {% if business.business_size == 'enterprise' %}selected{% endif %}>Enterprise</option>
+                            </select>
+                            <div class="field-help">Classification of your business size</div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-secondary" onclick="goBack()">
+                                <i class="fas fa-arrow-left"></i> Back to Dashboard
+                            </button>
+
+                            <!-- ALWAYS SHOW UPDATE BUSINESS DATA BUTTON -->
+                            <button type="submit" name="update_business_data" class="btn btn-primary" id="updateButton">
+                                <i class="fas fa-save"></i> Update Business Data
+                            </button>
+
+                    <!-- Hidden field to track if reset is required -->
+                            <input type="hidden" name="reset_required" id="resetRequired" value="false">
+                                </div>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+    function goBack() {
+        window.history.back();
+    }
+
+    // Simple form submission handler
+    function handleFormSubmit() {
+        // Show AI progress overlay
+        document.getElementById('progressOverlay').style.display = 'flex';
+
+        {% if show_reset_warning  %}
+        const message = `⚠️ EXISTING DATA DETECTED ⚠️\n\n` +
+                      `We found existing data:\n` +
+                      `• {{ data_counts.stages_count }} Stages\n` +
+                      `• {{ data_counts.communications_count }} Communications\n` +
+                      `• {{ data_counts.plans_count }} Plans\n` +
+                      `• {{ data_counts.progress_count }} Progress Records\n\n` +
+                      `To ensure data consistency, we recommend resetting the data.\n\n` +
+                      `Choose:\n` +
+                      `• "OK" to UPDATE DATA AND RESET (recommended)\n` +
+                      `• "Cancel" to UPDATE DATA ONLY (may cause inconsistencies)`;
+
+        const shouldReset = confirm(message);
+        document.getElementById('resetRequired').value = shouldReset ? 'true' : 'false';
+        {% else %}
+        document.getElementById('resetRequired').value = 'false';
+        {% endif %}
+
+        setTimeout(() => {
+            document.getElementById('progressOverlay').style.display = 'none';
+        }, 1000);
+
+        return true; // Allow form submission
+    }
+
+    function triggerAIAnalysis() {
+        document.getElementById('progressOverlay').style.display = 'flex';
+    }
+
+    // Status Popup Functions
+    function openStatusPopup() {
+        document.getElementById('statusPopup').style.display = 'flex';
+    }
+
+    function closeStatusPopup() {
+        document.getElementById('statusPopup').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+    // Add click event to status card to open popup
+    const statusCard = document.querySelector('.status-card');
+    if (statusCard) {
+        // Remove this line - cursor is already set in CSS
+        // statusCard.style.cursor = 'pointer';
+        statusCard.addEventListener('click', function() {
+            openStatusPopup();
+        });
+    }
+
+    // Close popup when clicking outside content
+    const statusPopup = document.getElementById('statusPopup');
+    if (statusPopup) {
+        statusPopup.addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStatusPopup();
+            }
+        });
+    }
+
+    // Check if we should show AI progress (you can set this flag from server-side)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('ai_analysis') === 'true') {
+        triggerAIAnalysis();
+    }
+
+    // Auto-focus on first incomplete field
+    const firstIncomplete = document.querySelector('.form-control.incomplete');
+    if (firstIncomplete) {
+        firstIncomplete.focus();
+    }
+});
+</script>
+
+<!-- AI Progress Overlay -->
+<div class="progress-overlay" id="progressOverlay">
+    <div class="progress-content">
+        <div class="progress-spinner"></div>
+        <div class="progress-text">AI Analysing Business Data</div>
+        <div class="progress-subtext">Please wait while we process your information...</div>
+    </div>
+</div>
+
+<div class="status-popup-overlay" id="statusPopup">
+    <div class="status-popup-content">
+        <button class="popup-close" onclick="closeStatusPopup()">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div class="popup-header">
+            <h3><i class="fas fa-chart-bar"></i> Business Profile Status</h3>
+            <p>Detailed overview of your business profile</p>
+        </div>
+
+        <div class="status-card {% if not completeness_check.is_complete %}error{% endif %}" style="margin: 0; box-shadow: none;">
+            <div class="status-header">
+                <i class="fas {% if completeness_check.is_complete %}fa-check-circle{% else %}fa-exclamation-triangle{% endif %}"></i>
+                <h3>Profile Status</h3>
+            </div>
+            <div class="status-message">
+                <strong>{{ completeness_check.message }}</strong>
+                <p>Current Stage: {{ completeness_check.current_stage|title }}</p>
+            </div>
+
+            {% if not completeness_check.is_complete %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Required fields missing:</strong>
+                    <ul style="margin: 8px 0 0 20px; font-size: 12px;">
+                        {% for field in completeness_check.missing_fields %}
+                            <li>{{ field }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        </div>
+
+       <!-- Existing Data Warning -->
+{% if show_reset_warning %}
+    <div class="status-card warning existing-data-section"> <!-- Added existing-data-section class -->
+        <div class="status-header">
+            <i class="fas fa-database"></i>
+            <h3>Existing Data</h3>
+        </div>
+        <div class="status-message">
+            <p>This business already has data. Updating business details may affect existing progress.</p>
+        </div>
+
+        <div class="data-counts">
+            <div class="count-item">
+                <div class="count-number">{{ data_counts.stages_count }}</div>
+                <div class="count-label">Stages</div>
+            </div>
+            <div class="count-item">
+                <div class="count-number">{{ data_counts.communications_count }}</div>
+                <div class="count-label">Communications</div>
+            </div>
+            <div class="count-item">
+                <div class="count-number">{{ data_counts.plans_count }}</div>
+                <div class="count-label">Plans</div>
+            </div>
+            <div class="count-item">
+                <div class="count-number">{{ data_counts.progress_count }}</div>
+                <div class="count-label">Progress</div>
+            </div>
+        </div>
+
+        <div class="alert alert-danger">
+            <i class="fas fa-radiation"></i>
+            <strong>Warning:</strong> If you update business details, you may need to reset all data to ensure consistency.
+        </div>
+    </div>
+{% endif %}
+    </div>
+</div>
+</body>
+</html>

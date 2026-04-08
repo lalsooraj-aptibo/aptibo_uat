@@ -1,0 +1,17 @@
+CorrelationId: 39ebc5d1-7576-46e2-8fd8-19aeb282a8d8
+UTC DateTime: 11/14/2025 10:35:00
+
+The following files/folders have not been downloaded
+0. aptibot_aptibo_v2_beta/db.sqlite3
+1. aptibot_aptibo_v2_beta/aptiboapp/__init__.py
+2. aptibot_aptibo_v2_beta/aptiboapp/migrations/__init__.py
+3. aptibot_aptibo_v2_beta/aptibosuper/__init__.py
+4. aptibot_aptibo_v2_beta/aptibosuper/migrations/__init__.py
+5. aptibot_aptibo_v2_beta/browsap/__init__.py
+6. aptibot_aptibo_v2_beta/siteapp/__init__.py
+7. aptibot_aptibo_v2_beta/siteapp/migrations/__init__.py
+8. aptibot_aptibo_v2_beta/webapp/__init__.py
+9. aptibot_aptibo_v2_beta/webapp/migrations/__init__.py
+10. aptibot_aptibo_v2_beta/webapp/templatetags/__init__.py
+11. aptibot_aptibo_v2_beta/webapp/urls.py
+12. aptibot_aptibo_v2_beta/webapp/views.py

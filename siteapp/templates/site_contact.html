@@ -1,0 +1,182 @@
+{% extends "site_base.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block styles %}
+<style>
+    .contact-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        max-width: 1200px;
+        margin: 100px auto 30px; /* Adjusted top margin to account for navbar height */
+        padding: 80px;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-left {
+        flex: 1;
+        margin-right: 20px;
+        color: #055c5a;
+    }
+
+    .contact-left h1 {
+        font-size: 2.2rem;
+        color: #035d5a;
+    }
+
+    .contact-left p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #055c5a;
+    }
+
+    .contact-right {
+        flex: 1;
+        background: #ffffff;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-right h2 {
+        font-size: 1.8rem;
+        color: #035d5a;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #055c5a;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    .form-group textarea {
+        resize: none;
+        height: 100px;
+    }
+
+    .form-submit button {
+        width: 100%;
+        padding: 12px;
+        background: #05978e;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    .form-submit button:hover {
+        background: #047b72;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .contact-container {
+            flex-direction: column;
+            padding: 20px;
+            margin: 80px auto 20px; /* Adjusted margin for mobile */
+        }
+
+        .contact-left {
+            margin-right: 0;
+            margin-bottom: 20px;
+        }
+
+        .contact-left h1 {
+            font-size: 1.8rem; /* Smaller font size for mobile */
+        }
+
+        .contact-left p {
+            font-size: 0.9rem; /* Smaller font size for mobile */
+        }
+
+        .contact-right {
+            width: 100%;
+            padding: 15px;
+        }
+
+        .contact-right h2 {
+            font-size: 1.5rem; /* Smaller font size for mobile */
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 8px; /* Smaller padding for mobile */
+        }
+
+        .form-submit button {
+            padding: 10px; /* Smaller padding for mobile */
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+    <!-- Left Section -->
+    <div class="contact-left">
+        <h1>Reach Us</h1>
+        <p>
+            <strong>Aptibo Solutions Pvt Ltd</strong><br>
+            <b>INNOVATION AND INCUBATION FOUNDATION (KU-IIF)</b><br>
+            KANNUR UNIVERSITY,No. 306, STUDENT AMENITY CENTRE<br>
+            Civil Station P.O,Kannur, Kerala - 670002
+        </p>
+        <p>
+            <strong>Contact:</strong><br>
+            Email: info@aptibo.com<br>
+            Phone: +91-9207123009
+        </p>
+    </div>
+
+    <!-- Right Section -->
+    <div class="contact-right">
+        <h2>Contact Us</h2>
+        <form>
+            <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" placeholder="First name" disabled>
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" placeholder="Last name" disabled>
+            </div>
+            <div class="form-group">
+                <label for="email">Email*</label>
+                <input type="email" id="email" placeholder="Email" disabled>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="text" id="phone" placeholder="Phone" disabled>
+            </div>
+            <div class="form-group">
+                <label for="message">Message*</label>
+                <textarea id="message" placeholder="Message" disabled></textarea>
+            </div>
+            <div class="form-submit">
+                <button type="button" disabled>Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
